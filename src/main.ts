@@ -26,10 +26,9 @@ const projects = {
     github: "https://github.com/andrewweckwerth/Resonance",
     linkText: "GitHub",
     contentBlocks: [
-      "Resonance is a multimodal retrieval-augmented generation (RAG) pipeline that bridges natural language and synthesizer sound design. Using CLAP audio-text embeddings from Hugging Face models, vector similarity search, and LLM-guided preset refinement, it maps creative prompts like 'warm vintage analog' to matching synthesizer presets in real-time.",
-      "The system experiments with LLM-driven iterative preset parameter refinement using natural language feedback. This creates a dynamic loop where users can describe the sound they want and iteratively adjust it through natural language.",
-      "The backend leverages Python + FastAPI with containerized ML workflows deployed on Oracle Cloud VM. The architecture handles embedding generation, vector similarity search, and preset manipulation in a scalable pipeline designed for real-time performance.",
-      "The frontend provides an intuitive Next.js interface for semantic search and interactive preset editing. Work on a DAW plugin is ongoing."
+      "Describe a sound to find five synthesizer presets, then ask for a change and audition the result.",
+      "I co-designed the RAG pipeline and connected the Next.js client to CLAP vector search in PostgreSQL with pgvector.",
+      "I built the FastAPI endpoint that applies LLM-generated parameter edits and returns a fresh WAV preview.",
     ],
     images: [
       { src: "/assets/Resonance/Resonance_Landing.png", caption: "Resonance / landing page with preset generation and browsing" },
@@ -57,14 +56,12 @@ const projects = {
   audition: {
     title: "The Audition",
     subtitle: "3D Psych-Horror Musical Game",
-    tag: "Lead Machine Learning & Software Engineer • Godot • PyTorch • 2025-Current",
+    tag: "Project Lead & Software Developer • Godot • PyTorch • 2025-Current",
     github: "https://bhranthrok.itch.io/the-audition-v0",
     linkText: "itch.io",
     contentBlocks: [
-      "The Audition is a multidisciplinary game project where performance, AI, and gameplay systems come together. My work centers on the technical and ML side of the project, with a focus on evaluating how player performance can be measured and used in gameplay.",
-      "I lead software development while coordinating a 13-member multidisciplinary team. That includes coordinating work across design, art, audio, and engineering so the game ships as a cohesive experience.",
-      "I designed, trained, and evaluated a PyTorch model to classify guitar solo quality, achieving 85% agreement with human rankings using Spearman rank correlation. I also architect and implement software systems, AI behaviors, and core game infrastructure in Godot.",
-      "The result is a game built around real technical systems rather than placeholder mechanics: model-driven evaluation, gameplay logic, and production-ready engineering decisions that support the broader creative vision."
+      "I led a 13-person student team that shipped a Windows demo. I built Godot gameplay systems and connected the game to a website that tracks contestants and winners.",
+      "I also built a voting site where listeners compared guitar solos. Their votes supplied the training data for a PyTorch ranker.",
     ],
     images: [
       { src: "/assets/The Audition/Main Screen.png", caption: "The Audition / title screen" },
@@ -108,14 +105,14 @@ const projectCards: Record<string, string> = {
               <img loading="lazy" src="/assets/Slug Collective/groups.png" alt="Slug Collective production group results with fictional attendees" />
               <div class="project-overlay">
                 <p class="project-subtitle">Slug Collective — community &amp; event groups</p>
-                <p class="project-summary">A deployed music community app with shared-taste discovery, authorized messaging, and QR-based production groups. Admins review assignments before publishing.</p><p class="project-tech">JavaScript · Cloudflare Workers · D1 / SQLite · Discord OAuth</p>
+                <p class="project-summary">I built a QR check-in app for our music club. Hosts match musicians by shared taste, review the groups and publish them.</p><p class="project-tech">JavaScript · Cloudflare Workers · D1 / SQLite · Discord OAuth</p>
               </div>
             </article>`,
   resonance: `<article class="project-card" tabindex="0" role="link" onclick="window.location.hash='#project/resonance'">
               <img loading="lazy" src="/assets/Resonance/Resonance_Landing.png" alt="Resonance Landing" />
               <div class="project-overlay">
                 <p class="project-subtitle">Resonance — Semantic Preset Retrieval</p>
-                <p class="project-summary">A multimodal RAG pipeline mapping natural-language prompts to synthesizer presets with CLAP embeddings, vector similarity search, and LLM-guided refinement.</p><p class="project-tech">Python · FastAPI · CLAP · Docker · Oracle Cloud</p>
+                <p class="project-summary">Describe a sound, request an edit and hear the result. I connected the search interface and built the API that returns the edited audio preview.</p><p class="project-tech">Python · FastAPI · CLAP · pgvector</p>
               </div>
             </article>`,
   expression: `<article class="project-card" tabindex="0" role="link" onclick="window.location.hash='#project/expression'">
@@ -136,7 +133,7 @@ const projectCards: Record<string, string> = {
               <img loading="lazy" src="/assets/The Audition/Main Screen.png" alt="The Audition Title Screen" />
               <div class="project-overlay">
                 <p class="project-subtitle">The Audition — applied ML &amp; game systems</p>
-                <p class="project-summary">Guitar-performance model development and software infrastructure, with engineering leadership across a 13-person team.</p><p class="project-tech">Python · PyTorch · Godot · Model evaluation</p>
+                <p class="project-summary">Our 13-person student team shipped a Windows demo. I led development and built the voting site that collected 768 guitar-solo comparisons.</p><p class="project-tech">Python · PyTorch · Godot · Model evaluation</p>
               </div>
             </article>`,
 };
@@ -170,10 +167,10 @@ function renderHomePage() {
       <main id="main">
         <section class="hero" id="home">
           <div class="hero-content">
-            <h1>Luiz Blum.<br><span class="secondary-heading">ML systems &amp;<br>backend engineering.</span></h1>
+            <h1>Luiz Blum.<br><span class="secondary-heading">Software engineer.</span></h1>
 
             <p class="lead">
-            I build machine learning pipelines, backend services, and software that connects the two. Computer engineering at UC Santa Cruz, graduating March 2027.
+            I build backend services for musicians and game developers. I study computer engineering at UC Santa Cruz and graduate in March 2027.
             </p>
             <div class="hero-actions">
               <a class="button" href="mailto:luizcauetcastilla@gmail.com">Get in touch ↗</a><a class="button outline" href="#work">View selected work ↓</a>
@@ -189,10 +186,9 @@ function renderHomePage() {
         <section class="section" id="work">
           <div class="section-header">
             <h2>Selected projects</h2>
-            <p>Machine learning pipelines, backend services, and recommendation systems.</p>
           </div>
           <div class="project-cards">
-            ${['resonance', 'expression', 'audition'].map(renderProjectCard).join('')}
+            ${['slugcollective', 'audition', 'resonance'].map(renderProjectCard).join('')}
           </div>
           <div class="all-projects-link"><a class="button outline" href="#projects">View all projects ↗</a></div>
         </section>
@@ -208,13 +204,11 @@ function renderHomePage() {
               </div>
               <div class="timeline-date">Sep 2025 — Current</div>
               <div class="timeline-content">
-                <h3>Lead Machine Learning & Software Engineer · The Audition</h3>
+                <h3>Project Lead &amp; Software Developer · The Audition</h3>
                 <p>Santa Cruz, California</p>
                 <ul>
-                  <li>Classified guitar solo quality, achieving 85% agreement with human rankings by designing and training a PyTorch Convolutional Neural Network model.</li>
-                  <li>Defined high solo quality by collecting 768 pairwise listener judgments across 100 solo sequences through a comparison website and sequence database.</li>
-                  <li>Led software development while coordinating a 13-member multidisciplinary team.</li>
-                  <li>Architected gameplay systems in Godot, including a freestyle-performance mechanic where player input drives narrative.</li>
+                  <li>Led a 13-person student team that shipped a Windows demo. Built Godot gameplay systems and connected the game to a website that tracks contestants and winners.</li>
+                  <li>Built a voting site that collected 768 listener comparisons across 100 guitar solos. My PyTorch ranker achieved 0.81 Spearman correlation on 20 held-out solos.</li>
                 </ul>
               </div>
             </article>
@@ -227,9 +221,9 @@ function renderHomePage() {
                 <h3>AI/ML Research Participant (Advisor: Dr. Jim Whitehead) · Augmented Design Lab</h3>
                 <p>Santa Cruz, California</p>
                 <ul>
-                  <li>Built a reusable Skills feature for the Layered-Selection-Prompting research project, optimizing multi-prompt assisted-design workflow by 10x.</li>
+                  <li>Built a TypeScript editor that lets map designers save prompt rules across sessions. I estimate repeat setup was about 10× faster.</li>
                   <li>Developed 4 procedural generation prototypes using LLMs (LangChain), Wave Function Collapse, and Z3 constraint solving.</li>
-                  <li>Built a Z3 constraint solver for tile-based map generation, guaranteeing 100% connected layouts and entrance-to-exit paths.</li>
+                  <li>Used Z3 constraints to require a path from the entrance to the exit in generated maps.</li>
                 </ul>
               </div>
             </article>
@@ -254,13 +248,13 @@ function renderHomePage() {
               </div>
               <div class="timeline-date">Dec 2024 — Current</div>
               <div class="timeline-content">
-                <h3>Founder & President · The Slug Collective</h3>
+                <h3>Founder, President &amp; App Developer · The Slug Collective</h3>
                 <p>Santa Cruz, California</p>
                 <ul>
                   <li>Founded and led a 100+ member interdisciplinary music and tech collective at UCSC.</li>
-                  <li>Secured $1,500 in funding through technical project proposals.</li>
+                  <li>Raised $1,350+ for club activities by writing funding proposals.</li>
                   <li>Deployed an app with shared-taste discovery, private messaging, and event group generation.</li>
-                  <li>Directed production of a 12-track digital release with 20+ contributors.</li>
+                  <li>Directed production of a 12-track collaborative release.</li>
                 </ul>
               </div>
             </article>
@@ -275,7 +269,7 @@ function renderHomePage() {
             <div class="skill-group">
               <h4>Languages</h4>
               <div class="chips">
-                <span>Python</span><span>C/C++</span><span>TypeScript</span><span>SQL</span><span>Java</span><span>Assembly</span>
+                <span>Python</span><span>C/C++</span><span>JavaScript</span><span>TypeScript</span><span>SQL</span><span>Java</span><span>Assembly</span>
               </div>
             </div>
             <div class="skill-group">
@@ -285,9 +279,9 @@ function renderHomePage() {
               </div>
             </div>
             <div class="skill-group">
-              <h4>Infrastructure</h4>
+              <h4>Backend and infrastructure</h4>
               <div class="chips">
-                <span>Linux</span><span>Docker</span><span>PostgreSQL</span><span>FastAPI</span><span>AWS</span><span>Wireshark</span>
+                <span>Linux</span><span>Docker</span><span>PostgreSQL</span><span>FastAPI</span><span>SQLite</span><span>Cloudflare Workers</span><span>GitHub Actions</span><span>Wireshark</span>
               </div>
             </div>
           </div>
@@ -314,7 +308,7 @@ function renderHomePage() {
 
         <section class="section contact" id="contact">
           <div class="contact-content">
-            <h2 class="contact-title">Contact</h2><p class="contact-note">I’m looking for ML systems and backend engineering roles. If you’re hiring, I’d be happy to talk.</p>
+            <h2 class="contact-title">Contact</h2><p class="contact-note">I’m looking for new-grad software engineering roles starting in March 2027, especially on backend or systems teams.</p>
             <p class="contact-email"><a href="mailto:luizcauetcastilla@gmail.com">luizcauetcastilla@gmail.com</a></p>
             <p class="contact-phone">(346) 218-1701 · Santa Cruz, California</p>
             <p class="contact-location"></p>
@@ -375,7 +369,7 @@ function renderProjectsPage() {
         </section>
         <section class="section" aria-label="All projects">
           <div class="project-cards">
-            ${['resonance', 'expression', 'audition', 'slugcollective', 'smartqueue'].map(renderProjectCard).join('')}
+            ${['slugcollective', 'audition', 'resonance', 'expression', 'smartqueue'].map(renderProjectCard).join('')}
           </div>
         </section>
       </main>
@@ -417,12 +411,12 @@ function renderAboutPage() {
         <section class="section">
           <div class="project-description">
             <p>
-              I’m studying computer engineering at UC Santa Cruz, concentrating in systems programming with a computer science minor. My projects focus on machine learning pipelines, backend services, and music software. I expect to graduate in March 2027.
+              I study computer engineering at UC Santa Cruz, with a focus on systems programming and a computer science minor. In a two-person C project I wrote the HTTP parser and fixed truncated uploads by buffering partial socket reads. I graduate in March 2027.
             </p>
           </div>
           <div class="project-description">
             <p>
-              I currently lead the engineering and AI development for The Audition, a 13-person team building a musical 3D psych-horror game. I also founded The Slug Collective, a 100+ member music and tech community at UCSC. My work includes model training and evaluation, gameplay infrastructure, and coordinating engineering with art, audio, and design.
+              I founded a music club at UCSC and built its event app. I also led the student team behind The Audition. Music gave me the users for one project and the problem for the other.
             </p>
           </div>
           <div class="project-description">
@@ -452,7 +446,7 @@ const engineeringStudies = {
       ["Keep raw imports on the device", "Spotify ZIP and JSON exports are parsed locally. Members review the extracted artists before saving; raw listening archives and unrelated account fields are not uploaded. Manual artist entry remains available."],
       ["Enforce access in the API", "Server-side membership, admin, and conversation-participant checks govern access. Authenticated writes require same-origin and CSRF validation. Unique constraints make message retries and event joins idempotent; account deletion removes associated sessions and event taste snapshots."]
     ],
-    "results": "The invite-only beta is deployed with People and Create discovery, persistent messaging, and configurable production groups. Attendees scan a QR code, confirm joining with saved taste, and see their own group first after publication. Validation includes 118 automated tests, isolated D1 integration tests, and local browser checks of QR decoding and host/member flows. Portfolio screenshots use fictional members.",
+    "results": "I tested event grouping on simulated rosters of 50, 100 and 200. In a separate D1 integration test, four concurrent sends with the same request ID stored one chat message. The November 5 CI run passed all 123 tests.",
     "next": "Evaluate match relevance with opt-in feedback, measure grouping performance on larger rosters in the deployed environment, and validate the event workflow during club sessions. Community size is not a measured app adoption count."
   },
 
@@ -490,14 +484,14 @@ const engineeringStudies = {
   },
   "resonance": {
     "problem": "Musicians describe sounds by character, but preset libraries are organized by names and categories. Resonance connects those descriptions to synthesizer presets through semantic retrieval.",
-    "scope": "Multimodal retrieval, Python API, containerized deployment, and a Next.js client.",
+    "scope": "I co-designed the retrieval-augmented generation (RAG) pipeline, connected the Next.js search interface to CLAP and pgvector, and built the Python/FastAPI endpoint that applies preset edits and returns WAV previews.",
     "flow": [
       "Natural-language prompt",
       "CLAP embedding",
       "Vector similarity search",
       "Matching presets"
     ],
-    "architecture": "The Next.js client provides search, browsing, and preset editing. A Python / FastAPI backend handles embedding generation, vector similarity search, and preset manipulation. Containerized ML workflows run on an Oracle Cloud VM.",
+    "architecture": "CLAP embeds a sound description and pgvector retrieves five matching presets. For follow-up edits, an LLM proposes parameter changes. The API applies them to the selected preset and requests a new audio preview.",
     "decisions": [
       [
         "Shared audio-text embeddings",
@@ -512,8 +506,8 @@ const engineeringStudies = {
         "Docker packages the ML workflow for the cloud VM. Packaging the workflow keeps its dependencies together across development and deployment."
       ]
     ],
-    "results": "Reduced preset discovery time by 60x, from 60+ seconds of manual browsing to ~1 second per query, by building a CLAP-embedding vector-similarity search pipeline. The application connects natural-language prompts to preset search and provides browsing and editing interfaces. Conversational refinement is experimental. The next stage is to quantify retrieval relevance.",
-    "next": "DAW plugin packaging is ongoing. Next evaluations could measure top-k relevance and end-to-end latency against a fixed set of sound descriptions."
+    "results": "I estimate it took 4–5 seconds to type a sound description and see matches, compared with about 60 seconds of manual browsing.",
+    "next": "Measure how often musicians find a suitable preset in the first five results and time the same search tasks across both workflows."
   },
   "smartqueue": {
     "problem": "Static playlists do not respond to changing listening preferences. SmartQueue adapts queue ordering using skips, likes, and listening patterns, with preferences retained across sessions.",
@@ -545,7 +539,7 @@ const engineeringStudies = {
   },
   "audition": {
     "problem": "The Audition needs opponent guitar solos that feel intelligent and threatening. The Hendrix Engine is designed to optimize for the game's fictional investor: a deliberately narrow definition of impressive music, rather than a general model of musical creativity.",
-    "scope": "Lead AI and software engineering, model training and evaluation, and game infrastructure. The Hendrix Engine design covers sequence representation, human ranking, learned fitness, evolutionary generation, and a planned local API.",
+    "scope": "I led the 13-person game team, wrote Godot gameplay code and built the listener voting site and PyTorch ranker. The team shipped a Windows demo.",
     "flow": [
       "Ranked solo sequences",
       "Feature extraction",
@@ -572,25 +566,22 @@ const engineeringStudies = {
         "The design proposes FastAPI/Uvicorn as a separate local process, with Godot requesting generated solos over HTTP. This creates a clear service boundary, but adds process management, latency, and failure handling to the integration work. Fallback behavior is identified as a design consideration."
       ]
     ],
-    "results": "The Hendrix Engine model achieved Spearman ρ = 0.848 between predicted scores and human-derived Elo scores in the supplied evaluation. This measures agreement in ranking order, not 84.8% classification accuracy. The comparison dashboard snapshot shows 100 solo sequences and 768 recorded pairwise comparisons. Alongside this ML work, I implemented Godot infrastructure and led engineering across a 13-person team.",
-    "next": "Document the train/test split and evaluation dataset alongside the reported correlation, then measure generation latency and end-to-end gameplay behavior. The planned FastAPI integration also needs platform-specific performance and failure-handling tests."
+    "results": "Listeners made 768 head-to-head comparisons across 100 solos on the voting site. On 20 held-out solos, the saved PyTorch model achieved a Spearman rank correlation of 0.81 with listener-derived Elo scores. This measures how closely the two orderings agree.",
+    "next": "Evaluate ranking on additional solos and measure generation latency before integrating the proposed local generation API."
   }
 };
 
 
-function renderAuditionEvidence(kind: 'ranking' | 'evaluation') {
-  if (kind === 'ranking') {
-    return '<figure class="engineering-evidence"><img loading="lazy" src="/assets/The Audition/Hendrix-Rankings.png" alt="Hendrix Comparison dashboard showing 100 solo sequences, 768 comparisons, and an Elo-ranked sequence table"><figcaption><strong>Custom ranking website and sequence database.</strong> The dashboard stores solo sequences and tracks ratings, wins, losses, and comparison counts. This snapshot shows 100 sequences and 768 comparisons; 58% is progress toward the estimated comparison target.</figcaption></figure>';
-  }
-  return '<figure class="engineering-evidence evaluation-evidence"><img loading="lazy" src="/assets/The Audition/Hendrix-Spearman.png" alt="Hendrix Engine evaluation scatter plot of predicted score against true Elo score, reporting Spearman rank correlation of 0.848"><figcaption><strong>Model evaluation: Spearman ρ = 0.848.</strong> Predicted scores are plotted against human-derived Elo scores. The dashed line is a linear fit; Spearman correlation measures how closely the two rankings agree.</figcaption></figure>';
+function renderRankingEvidence() {
+  return '<figure class="engineering-evidence"><img loading="lazy" src="/assets/The Audition/Hendrix-Rankings.png" alt="Hendrix Comparison dashboard showing 100 solo sequences, 768 comparisons, and an Elo-ranked sequence table"><figcaption><strong>Custom ranking website and sequence database.</strong> The dashboard stores solo sequences and tracks ratings, wins, losses, and comparison counts. This snapshot shows 100 sequences and 768 comparisons; 58% is progress toward the estimated comparison target.</figcaption></figure>';
 }
 
 function renderEngineeringStudy(key: string) {
  const study = engineeringStudies[key as keyof typeof engineeringStudies];
  return '<div class="case-intro"><p class="eyebrow">ENGINEERING CASE STUDY</p><h2>The problem</h2><p>' + study.problem + '</p><dl class="case-scope"><dt>Scope</dt><dd>' + study.scope + '</dd></dl></div>' +
  '<section class="case-chapter"><div><h2>Architecture</h2><p>' + study.architecture + '</p><ol class="system-flow" aria-label="Conceptual system flow">' + study.flow.map(step => '<li>' + step + '</li>').join('') + '</ol><p class="diagram-note">Conceptual system flow</p></div></section>' +
- '<section class="case-chapter"><div><h2>Technical decisions</h2>' + study.decisions.map((item) => '<article class="decision"><div><h3>' + item[0] + '</h3><p>' + item[1] + '</p></div></article>').join('') + (key === 'audition' ? renderAuditionEvidence('ranking') : '') + '</div></section>' +
- '<section class="case-chapter"><div><h2>Results</h2><p>' + study.results + '</p>' + (key === 'audition' ? renderAuditionEvidence('evaluation') : '') + '<div class="next-step"><h3>Next validation steps</h3><p>' + study.next + '</p></div></div></section>';
+ '<section class="case-chapter"><div><h2>Technical decisions</h2>' + study.decisions.map((item) => '<article class="decision"><div><h3>' + item[0] + '</h3><p>' + item[1] + '</p></div></article>').join('') + (key === 'audition' ? renderRankingEvidence() : '') + '</div></section>' +
+ '<section class="case-chapter"><div><h2>Results</h2><p>' + study.results + '</p>' + '<div class="next-step"><h3>Next validation steps</h3><p>' + study.next + '</p></div></div></section>';
 }
 function renderProjectPage(projectKey: string) {
   const project = projects[projectKey as keyof typeof projects];
@@ -648,6 +639,8 @@ function renderProjectPage(projectKey: string) {
           <div class="project-actions">
             <a class="button" href="${project.github}" target="_blank" rel="noreferrer">View on ${project.linkText}</a>
             ${projectKey === 'slugcollective' ? '<a class="button outline" href="https://beta.slugcollective.workers.dev/" target="_blank" rel="noreferrer">Open live beta · club sign-in required</a>' : ''}
+            ${projectKey === 'slugcollective' ? '<a class="button outline" href="https://github.com/LuizCauet/slug-collective/actions/runs/41967058543/job/127046389319" target="_blank" rel="noreferrer">View test run</a>' : ''}
+            ${projectKey === 'resonance' ? '<a class="button outline" href="https://youtu.be/h_kILWrje5k" target="_blank" rel="noreferrer">Watch demo</a>' : ''}
             ${projectKey === 'expression' ? '<a class="button outline" href="https://github.com/LuizCauet/P6-CMPM146/blob/main/docs/EXPERIMENT_REPORT.md" target="_blank" rel="noreferrer">Read experiment report</a>' : ''}
           </div>
         </section>
@@ -774,3 +767,4 @@ window.addEventListener('hashchange', render);
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Enter' && event.target instanceof HTMLElement && event.target.matches('[role=link]')) event.target.click();
 });
+
