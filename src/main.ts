@@ -206,7 +206,7 @@ function renderHomePage() {
             <h2>Selected projects</h2>
           </div>
           <div class="project-cards">
-            ${['speko', 'slugcollective', 'audition', 'resonance'].map(renderProjectCard).join('')}
+            ${['slugcollective', 'resonance', 'audition'].map(renderProjectCard).join('')}
           </div>
           <div class="all-projects-link"><a class="button outline" href="#projects">View all projects ↗</a></div>
         </section>
