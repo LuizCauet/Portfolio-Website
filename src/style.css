@@ -830,3 +830,120 @@ pre {
     transition: opacity 160ms var(--curve);
   }
 }
+
+.study {
+  max-width: 900px;
+  padding: 26px 0 56px;
+}
+header.study-title {
+  display: block;
+  height: auto;
+  padding: 34px 0;
+  border: 0;
+}
+.study-title h1 {
+  font-size: clamp(42px, 6vw, 80px);
+  margin: 14px 0;
+  outline: none;
+}
+.study-title p {
+  font-size: 21px;
+}
+.study .links {
+  margin: 18px 0 0;
+  flex-wrap: wrap;
+}
+.case-intro,
+.case-chapter {
+  border-top: 1px solid var(--line);
+  padding: 36px 0;
+}
+.case-intro .eyebrow,
+.case-scope dt {
+  color: var(--blue);
+}
+.study h2 {
+  font-size: clamp(28px, 4vw, 38px);
+  margin: 12px 0 20px;
+}
+.study p:not(.caption p),
+.case-scope dd {
+  max-width: 72ch;
+  line-height: 1.7;
+}
+.case-scope {
+  border-left: 3px solid var(--blue);
+  padding: 4px 0 4px 20px;
+  margin: 26px 0 0;
+}
+.case-scope dt {
+  font-weight: bold;
+}
+.case-scope dd {
+  margin: 8px 0 0;
+}
+.system-flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 26px 0 8px;
+  counter-reset: step;
+}
+.system-flow li {
+  flex: 1 1 120px;
+  padding: 16px;
+  background: #eef1ff;
+  border-radius: 9px;
+  counter-increment: step;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+.system-flow li:before {
+  content: counter(step, decimal-leading-zero);
+  display: block;
+  color: #163bcc;
+  font: 13px monospace;
+  margin-bottom: 10px;
+}
+.diagram-note,
+.study figcaption {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.decision,
+.next-step,
+.study figure {
+  margin-top: 30px;
+}
+.decision h3,
+.next-step h3 {
+  margin-bottom: 10px;
+}
+.study figure img {
+  display: block;
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  margin-bottom: 10px;
+}
+.other {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+}
+@media (max-width: 640px) {
+  .other,
+  .system-flow {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .other .card + .card {
+    margin: 0;
+  }
+  .study-title .eyebrow {
+    line-height: 1.65;
+  }
+}

@@ -1,3 +1,4 @@
+import { renderEngineeringStudy } from "./studies.js";
 import "./style.css";
 import "./wavetable.js";
 import { makeWave } from "./signal.js";
@@ -51,28 +52,6 @@ const extra = {
       "Experiment report",
       "https://github.com/LuizCauet/P6-CMPM146/blob/main/docs/EXPERIMENT_REPORT.md",
     ],
-  ],
-};
-const copy = {
-  slugcollective: [
-    "Built a community app for musicians at UC Santa Cruz. Members find collaborators through shared music taste and can message each other privately.",
-    "At production nights, musicians check in with a QR code. Hosts can review the suggested groups before sharing them with everyone. The screenshots use fictional members.",
-    "A retry should never send the same message twice. In a concurrency test, four requests with the same client message ID produced one stored message.",
-  ],
-  audition: [
-    "Led a 13-person student team that shipped a Windows demo. Built gameplay systems in Godot and connected the game to a website that tracks contestants and winners.",
-    "To train the ranking model, listeners chose between pairs of guitar solos. The voting site collected 768 comparisons across 100 solos.",
-    "On 20 held-out solos, the PyTorch model reached a Spearman rank correlation of 0.81 against the listener-derived rankings.",
-  ],
-  speko: [
-    "Turned speech recognition routing into a 3D marble race. Record a sentence and each model takes a lane. The winner shows which model Speko chose for your voice. You can compare the transcripts at the finish line.",
-  ],
-  expression: [
-    "Connected a compact facial expression classifier to a webcam-controlled tic-tac-toe game. With the same training budget and seed, adding a convolutional layer improved validation accuracy from 62.6% to 71.5% on 1,000 images. The final model has 141,675 trainable parameters.",
-  ],
-  smartqueue: [
-    "Built a Spotify player that reorders the queue as you listen. Skips, likes and listening history change the weights used to pick upcoming tracks.",
-    "The Next.js interface includes search, library browsing and queue controls. Supabase stores preferences between sessions and limits each listener to their own data.",
   ],
 };
 // The Resonance cover is a second view of the instrument, with the same selected row.
@@ -181,6 +160,21 @@ document.addEventListener("click", (e) => {
 });
 function route() {
   const hash = location.hash;
+  const id = hash.split("/")[1];
+  const project = hash === "#project/" + id && order.includes(id);
+  if (dialog.open) dialog.close();
+  const wasProject = !$("#study").hidden;
+  $("#main").hidden = project;
+  $("#study").hidden = !project;
+  $(".skip").href = project ? "#study" : "#main";
+  document.title = project
+    ? projects[id].title + " — Luiz Blum"
+    : "Luiz Blum — Software Engineer";
+  if (wasProject && !project && hash !== "#project/wavetable") {
+    const target = document.getElementById(hash.slice(1));
+    if (target) target.scrollIntoView();
+    else opener?.focus({ preventScroll: true });
+  }
   if (hash === "#projects") {
     expanded = true;
     render();
@@ -189,7 +183,6 @@ function route() {
   if (hash === "#contact") $("#about").scrollIntoView();
   if (hash === "#home") window.scrollTo(0, 0);
 
-  const id = location.hash.split("/")[1];
   if (hash === "#project/wavetable") {
     const slider = $("#wave"),
       values = makeWave((slider.value - 1) / (slider.max - 1));
@@ -216,32 +209,21 @@ function route() {
     openDetail();
     return;
   }
-  if (!location.hash.startsWith("#project/") || !order.includes(id)) {
-    if (dialog.open) {
-      dialog.close();
-      opener?.focus({ preventScroll: true });
-    }
-    fromPage = false;
-    return;
-  }
-  $(".bar span").textContent = "Project details";
+  fromPage = false;
+  if (!project) return;
   const p = projects[id],
     links = [[p.linkText, p.url], ...(extra[id] || [])];
-  const paragraphs = copy[id] || p.contentBlocks;
+
   const images = [
     ...p.images,
     ...(p.extraImages || []).filter(
       (i) => !p.images.some((j) => j.src === i.src),
     ),
   ];
-  $("#detail").innerHTML =
-    '<div class="eyebrow">' +
-    p.tag +
-    '</div><h2 id="project-title">' +
-    p.title +
-    "</h2>" +
-    paragraphs.map((t) => "<p>" + t + "</p>").join("") +
-    '<div class="links">' +
+  $("#study").innerHTML =
+    `<a class="inline" href="#projects">← All projects</a>
+  <header class="study-title"><div class="eyebrow">${p.tag}</div><h1 tabindex="-1">${p.title}</h1><p>${p.subtitle}</p>
+  <div class="links">` +
     links
       .map(
         ([label, url]) =>
@@ -254,7 +236,13 @@ function route() {
           "</a>",
       )
       .join("") +
-    "</div>" +
+    "</div></header>" +
+    renderEngineeringStudy(id) +
+    '<section class="case-chapter"><h2>' +
+    (id === "expression"
+      ? "Experiment evidence"
+      : "Interface and implementation") +
+    "</h2>" +
     (id === "resonance"
       ? '<p class="related">Curious about synthesis? <a class="inline" href="#project/wavetable">See how the homepage wavetable makes sound</a></p>'
       : "") +
@@ -267,8 +255,15 @@ function route() {
           i.caption +
           "</figcaption></figure>",
       )
-      .join("");
-  openDetail();
+      .join("") +
+    '</section><section class="case-chapter"><h2>Other projects</h2><div class="other">' +
+    order
+      .filter((key) => key !== id)
+      .map(card)
+      .join("") +
+    "</div></section>";
+  window.scrollTo(0, 0);
+  $("#study h1").focus({ preventScroll: true });
 }
 function openDetail() {
   if (!dialog.open) dialog.showModal();
