@@ -806,3 +806,27 @@ pre {
 #detail .related a {
   min-height: 0;
 }
+
+#instructions {
+  opacity: 0;
+  pointer-events: none;
+}
+.sculpture:has(:focus-visible) #instructions,
+.sculpture:active #instructions {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .sculpture:hover #instructions {
+    opacity: 1;
+  }
+}
+@media (hover: none) {
+  .sculpture:focus-within #instructions {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.keyboard) #instructions {
+    transition: opacity 160ms var(--curve);
+  }
+}
