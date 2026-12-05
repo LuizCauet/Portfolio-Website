@@ -1,5 +1,7 @@
 import "./style.css";
 import "./wavetable.js";
+import { makeWave } from "./signal.js";
+import signalSource from "./signal.js?raw";
 import { projects } from "./projects.js";
 const $ = (s) => document.querySelector(s);
 const icon = (name) =>
@@ -14,11 +16,11 @@ const order = [
 ];
 const summary = {
   slugcollective:
-    "Built QR check-in and group matching for musicians with Cloudflare Workers and D1.",
+    "Built group matching and private messaging on Cloudflare Workers. Tested concurrent retries to verify each message is stored once.",
   resonance:
-    "Connected pgvector preset search to a Next.js client and built a FastAPI endpoint for edited audio previews.",
+    "Connected text search to a pgvector index of synth presets. Built the FastAPI endpoint that turns edits into playable WAV previews.",
   audition:
-    "Built Godot gameplay systems and trained a PyTorch model to rank guitar solos using 768 listener comparisons.",
+    "Led a 13-person team that shipped a Godot demo. Trained a PyTorch model to rank guitar solos from 768 listener comparisons.",
   speko:
     "Visualized speech recognition model selection as a Three.js race with side-by-side transcripts.",
   expression:
@@ -55,6 +57,12 @@ const copy = {
   slugcollective: [
     "Built a community app for musicians at UC Santa Cruz. Members find collaborators through shared music taste and can message each other privately.",
     "At production nights, musicians check in with a QR code. Hosts can review the suggested groups before sharing them with everyone. The screenshots use fictional members.",
+    "A retry should never send the same message twice. In a concurrency test, four requests with the same client message ID produced one stored message.",
+  ],
+  audition: [
+    "Led a 13-person student team that shipped a Windows demo. Built gameplay systems in Godot and connected the game to a website that tracks contestants and winners.",
+    "To train the ranking model, listeners chose between pairs of guitar solos. The voting site collected 768 comparisons across 100 solos.",
+    "On 20 held-out solos, the PyTorch model reached a Spearman rank correlation of 0.81 against the listener-derived rankings.",
   ],
   speko: [
     "Turned speech recognition routing into a 3D marble race. Record a sentence and each model takes a lane. The winner shows which model Speko chose for your voice. You can compare the transcripts at the finish line.",
@@ -67,27 +75,31 @@ const copy = {
     "The Next.js interface includes search, library browsing and queue controls. Supabase stores preferences between sessions and limits each listener to their own data.",
   ],
 };
+// The Resonance cover is a second view of the instrument, with the same selected row.
 function waves() {
-  let lines = "";
-  for (let j = 0; j < 64; j++) {
-    let d = "";
-    for (let x = 0; x <= 600; x += 3) {
-      const t = x / 600,
-        y =
-          230 +
-          j * 2.6 +
-          Math.sin(9 * t + j * 0.037) * 108 * Math.sin(Math.PI * t) +
-          28 * Math.sin(19 * t - j * 0.04);
-      d += (x ? "L" : "M") + x + " " + y.toFixed(1);
-    }
-    lines += '<path d="' + d + '"/>';
-  }
+  const count = Number($("#wave").max);
+  const lines = Array.from({ length: count }, (_, row) => {
+    const mix = row / (count - 1),
+      values = makeWave(mix);
+    const d = Array.from({ length: 101 }, (_, i) => {
+      const y = 210 + mix * 162 - values[(2 * i) % values.length] * 48;
+      return (i ? "L" : "M") + i * 6 + " " + y.toFixed(1);
+    }).join(" ");
+    return '<path d="' + d + '"/>';
+  });
   return (
     '<svg class="waves" viewBox="0 0 600 400" preserveAspectRatio="none">' +
-    lines +
+    lines.join("") +
     "</svg>"
   );
 }
+function markWave() {
+  const paths = document.querySelectorAll(".waves path");
+  document.querySelector(".waves .selected")?.classList.remove("selected");
+  paths[Number($("#wave").value) - 1]?.classList.add("selected");
+}
+$("#wave").addEventListener("input", markWave);
+window.addEventListener("pageshow", markWave);
 const covers = {
   slugcollective:
     '<img class="slug" src="/assets/Experience Logos/The Slug Collective Logo.png" alt="">',
@@ -125,6 +137,7 @@ function render() {
     .slice(0, expanded ? 6 : 3)
     .map(card)
     .join("");
+  markWave();
 }
 $("#all").onclick = (e) => {
   expanded = !expanded;
@@ -156,6 +169,12 @@ let opener,
 document.addEventListener("click", (e) => {
   const a = e.target.closest('a[href^="#project/"]');
   if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
+    if (dialog.open) {
+      e.preventDefault();
+      history.replaceState(history.state, "", a.href);
+      route();
+      return;
+    }
     opener = a;
     fromPage = true;
   }
@@ -171,6 +190,32 @@ function route() {
   if (hash === "#home") window.scrollTo(0, 0);
 
   const id = location.hash.split("/")[1];
+  if (hash === "#project/wavetable") {
+    const slider = $("#wave"),
+      values = makeWave((slider.value - 1) / (slider.max - 1));
+    const path = Array.from(
+      { length: values.length + 1 },
+      (_, i) =>
+        (i ? "L" : "M") + i * 3 + " " + (80 - 29 * values[i % values.length]),
+    ).join(" ");
+    $(".bar span").textContent = "Engineering note";
+    $("#detail").innerHTML = `
+      <div class="eyebrow">Canvas · Web Audio · JavaScript</div>
+      <h2 id="project-title">From a line to a sound</h2>
+      <p>Each of the 62 lines on the homepage represents a different tone. Here’s one cycle of your selected wave. You can also see it highlighted in blue on the Resonance cover.</p>
+      <figure class="cycle"><svg viewBox="0 0 600 160" role="img" aria-label="One cycle of wave ${slider.value}"><path d="M0 80H600" stroke="#c9ccdb"/><path d="${path}"/></svg><figcaption>Wave ${slider.value} of 62 · 200 samples · 220 Hz</figcaption></figure>
+      <h3>Drawing and playing the same wave</h3>
+      <p>Canvas plots the samples as a line. Web Audio loops those same samples 220 times per second to play an A. Moving the slider changes the mix of harmonics, so the tone changes while the pitch stays fixed.</p>
+      <details><summary>View the waveform code</summary><pre><code></code></pre></details>
+      <h3>Why the slider sounds smooth</h3>
+      <p>Switching waves mid-cycle can cause a sudden jump in amplitude that sounds like a click. The player fades between waves over 18 milliseconds. Audio runs independently of the drawing, so rotating the surface leaves the note alone.</p>
+      <h3>Related work</h3>
+      <p>This demo runs entirely in the browser. Resonance tackles a related problem on the server. A musician describes a sound, searches for a synth preset and listens to an edited version.</p>
+      <a class="inline" href="#project/resonance">Explore Resonance ${icon("right")}</a>`;
+    $("#detail code").textContent = signalSource;
+    openDetail();
+    return;
+  }
   if (!location.hash.startsWith("#project/") || !order.includes(id)) {
     if (dialog.open) {
       dialog.close();
@@ -179,6 +224,7 @@ function route() {
     fromPage = false;
     return;
   }
+  $(".bar span").textContent = "Project details";
   const p = projects[id],
     links = [[p.linkText, p.url], ...(extra[id] || [])];
   const paragraphs = copy[id] || p.contentBlocks;
@@ -209,6 +255,9 @@ function route() {
       )
       .join("") +
     "</div>" +
+    (id === "resonance"
+      ? '<p class="related">Curious about synthesis? <a class="inline" href="#project/wavetable">See how the homepage wavetable makes sound</a></p>'
+      : "") +
     images
       .map(
         (i) =>
@@ -219,7 +268,10 @@ function route() {
           "</figcaption></figure>",
       )
       .join("");
-  dialog.showModal();
+  openDetail();
+}
+function openDetail() {
+  if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
   $("#close").focus({ preventScroll: true });
   reveal(dialog, !document.body.classList.contains("keyboard"));

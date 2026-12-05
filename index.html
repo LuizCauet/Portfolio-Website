@@ -76,8 +76,9 @@
           <h1>Luiz Blum</h1>
           <div class="eyebrow"><i></i>Software engineer</div>
           <p>
-            Building software for musicians and game developers. Studying
-            computer engineering at UC Santa Cruz and graduating in March 2027.
+            Building backend systems and machine learning tools for music and
+            games. Studying computer engineering at UC Santa Cruz, graduating
+            March 2027.
           </p>
           <div class="actions">
             <a class="primary" href="mailto:luizcauetcastilla@gmail.com"
@@ -104,9 +105,31 @@
             aria-label="Synthesizer wavetable. Each row blends a different mix of harmonics. Drag or use arrow keys to rotate. Home resets the view."
           ></canvas>
           <figcaption>
-            <div class="hint">
-              <svg><use href="#rotate" /></svg><span>Drag to rotate</span>
+            <div
+              class="instrument"
+              role="group"
+              aria-label="Wavetable synthesizer"
+            >
+              <button id="listen" aria-label="Play a four-second note">
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M4 2L14 8 4 14Z" /></svg
+                ><span>Play</span>
+              </button>
+              <label for="wave">Wave <span id="number">32</span></label>
+              <input
+                id="wave"
+                type="range"
+                min="1"
+                max="62"
+                value="32"
+                aria-describedby="instructions"
+              />
+              <a class="explain" href="#project/wavetable">How it works</a>
             </div>
+            <span id="instructions"
+              >Drag to rotate. Move the slider to change the tone.</span
+            >
+            <span id="audio-error" role="status"></span>
           </figcaption>
         </figure>
       </section>

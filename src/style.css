@@ -671,3 +671,138 @@ dialog::backdrop {
   border: 0;
   padding-left: 0;
 }
+
+.sculpture figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 12px;
+}
+.instrument {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  font-size: 13px;
+}
+#listen {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 78px;
+  min-height: 38px;
+  border: 1px solid #aeb7ea;
+  border-radius: 24px;
+  color: #163bcc;
+  background: #f3f5ff;
+  font:
+    600 14px Arial,
+    sans-serif;
+}
+#listen svg {
+  width: 14px;
+  fill: currentColor;
+  stroke: none;
+}
+#listen:hover,
+#listen[data-playing="true"] {
+  background: #2349fa;
+  color: white;
+}
+#wave {
+  accent-color: var(--blue);
+  width: clamp(70px, 9vw, 132px);
+  margin: 0;
+  height: 40px;
+  cursor: pointer;
+}
+.explain {
+  font:
+    500 14px Arial,
+    sans-serif;
+  letter-spacing: normal;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: var(--ink);
+}
+.explain:hover {
+  color: var(--blue);
+}
+#instructions,
+#audio-error {
+  font:
+    13px/1.4 Arial,
+    sans-serif;
+  letter-spacing: 0;
+}
+#detail .cycle {
+  margin: 22px 0 26px;
+}
+.cycle svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #f0f2ff;
+  color: var(--blue);
+  stroke-width: 2.5;
+  padding: 8px;
+  border-radius: 10px;
+}
+#detail h3 {
+  margin-top: 26px;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #153cd5;
+  padding: 8px 0;
+}
+pre {
+  overflow: auto;
+  background: #f0f1ee;
+  padding: 16px;
+  line-height: 1.6;
+  border-radius: 8px;
+}
+@media (max-width: 980px) {
+  .instrument {
+    gap: 7px;
+  }
+  #listen {
+    width: 65px;
+  }
+  .explain {
+    font-size: 13px;
+  }
+  #wave {
+    width: clamp(54px, 8vw, 80px);
+  }
+}
+@media (max-width: 680px) {
+  canvas {
+    height: clamp(168px, 48vw, 232px);
+  }
+  .instrument {
+    gap: 10px;
+  }
+  #wave {
+    width: clamp(54px, 21vw, 105px);
+  }
+}
+
+.waves .selected {
+  stroke: #638aff;
+  stroke-width: 5;
+}
+#detail .related {
+  margin: 0 0 26px;
+  font-size: 15px;
+}
+#detail .related a {
+  min-height: 0;
+}

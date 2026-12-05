@@ -1,28 +1,77 @@
+import { makeWave } from "./signal.js";
+import { createPlayer } from "./voice.js";
 (() => {
   const canvas = document.querySelector("canvas"),
     ctx = canvas.getContext("2d");
-  const tau = 2 * Math.PI,
-    points = [],
+  const points = [],
     view = [-0.55, 0.59, -0.13];
   let [yaw, pitch] = view,
     frame = 0;
-  const rows = 62,
-    samples = 201;
+  const slider = document.querySelector("#wave"),
+    button = document.querySelector("#listen");
+  const rows = Number(slider.max),
+    bank = Array.from({ length: rows }, (_, i) => makeWave(i / (rows - 1)));
+  const samples = bank[0].length + 1;
+  const selected = () => Number(slider.value) - 1;
+  const wave = () => bank[selected()];
   function wavetable() {
-    for (let j = 0; j < rows; j++) {
-      const mix = j / (rows - 1);
+    bank.forEach((values, j) => {
       for (let i = 0; i < samples; i++) {
-        const u = i / (samples - 1),
-          t = tau * u;
-        const fundamental = Math.sin(t - 0.9 + mix * 1.8);
-        const second = Math.sin(2 * t + mix * 4.1);
-        const third = Math.sin(3 * t - mix * 3.4);
-        const y =
-          1.48 * fundamental + 0.95 * mix * second + 0.65 * (1 - mix) * third;
-        points.push([(u - 0.5) * 6.6, -y, (mix - 0.5) * 4.8]);
+        points.push([
+          (i / (samples - 1) - 0.5) * 6.6,
+          -values[i % values.length],
+          (j / (rows - 1) - 0.5) * 4.8,
+        ]);
       }
-    }
+    });
   }
+  function playing(active) {
+    button.dataset.playing = String(active);
+    button.setAttribute(
+      "aria-label",
+      active ? "Stop note" : "Play a four-second note",
+    );
+    button.querySelector("span").textContent = active ? "Stop" : "Play";
+    button
+      .querySelector("path")
+      .setAttribute("d", active ? "M3 3H13V13H3Z" : "M4 2L14 8 4 14Z");
+  }
+  const player = createPlayer(() => playing(false));
+  button.onclick = async () => {
+    if (button.dataset.playing === "true") {
+      player.stop();
+      return;
+    }
+    const error = document.querySelector("#audio-error");
+    error.textContent = "";
+    playing(true);
+    try {
+      await player.play(wave);
+    } catch {
+      player.stop();
+      error.textContent =
+        "Audio is unavailable in this browser. You can still inspect the waves.";
+    }
+  };
+  window.addEventListener("pagehide", player.stop);
+  window.addEventListener("hashchange", player.stop);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) player.stop();
+  });
+  function update() {
+    document.querySelector("#number").textContent = slider.value.padStart(
+      2,
+      "0",
+    );
+    slider.setAttribute(
+      "aria-valuetext",
+      "Wave " + slider.value + " of " + rows,
+    );
+    player.change(wave());
+    invalidate();
+  }
+  slider.oninput = update;
+  window.addEventListener("pageshow", update);
   function drawTable(p, w, h) {
     let l = Infinity,
       r = -Infinity,
@@ -64,6 +113,15 @@
       ctx.lineWidth = Math.max(1.1, w / 302) / scale;
       ctx.stroke();
     }
+    // Show the entire selected cycle even where another row passes in front.
+    ctx.beginPath();
+    trace(selected(), false, true);
+    ctx.strokeStyle = "#fafaf7";
+    ctx.lineWidth = 5 / scale;
+    ctx.stroke();
+    ctx.strokeStyle = "#141516";
+    ctx.lineWidth = 2.3 / scale;
+    ctx.stroke();
   }
   const turn = (a, b, t) => [
     a * Math.cos(t) - b * Math.sin(t),
