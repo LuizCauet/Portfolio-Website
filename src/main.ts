@@ -4,12 +4,23 @@ const app = document.querySelector<HTMLDivElement>("#app");
 
 // Project data
 const projects = {
+  speko: {
+    title: "Speko Race",
+    subtitle: "Record a sentence and watch speech recognition models race as marbles. The winner is the model Speko picked to transcribe your voice.",
+    tag: "React • Three.js • Node.js • Express • 2026",
+    url: "https://speko-race.vercel.app/",
+    linkText: "Try Speko Race",
+    images: [
+      { src: "/assets/Speko/grid.webp", caption: "Each marble represents a speech recognition model on the starting grid." },
+      { src: "/assets/Speko/finish.webp", caption: "Speko picked Soniox stt-rt-v5 for my recording. The podium shows how the models handled “four dollars” and “Pier Four.”" }
+    ]
+  },
   slugcollective: {
     title: "Slug Collective",
     subtitle: "Music Community & Production Groups",
     tag: "JavaScript • Cloudflare Workers • D1 / SQLite • 2026",
-    github: "https://github.com/LuizCauet/slug-collective",
-    linkText: "GitHub",
+    url: "https://github.com/LuizCauet/slug-collective",
+    linkText: "View on GitHub",
     contentBlocks: [
       "A deployed community app for UC Santa Cruz musicians and creatives, with shared-taste discovery, private messaging, and QR-based production groups."
     ],
@@ -23,8 +34,8 @@ const projects = {
     title: "Resonance",
     subtitle: "Text-to-Synth Preset Generator",
     tag: "ML • Python • RAG • FastAPI • 2026",
-    github: "https://github.com/andrewweckwerth/Resonance",
-    linkText: "GitHub",
+    url: "https://github.com/andrewweckwerth/Resonance",
+    linkText: "View on GitHub",
     contentBlocks: [
       "Describe a sound to find five synthesizer presets, then ask for a change and audition the result.",
       "I co-designed the RAG pipeline and connected the Next.js client to CLAP vector search in PostgreSQL with pgvector.",
@@ -42,8 +53,8 @@ const projects = {
     title: "Facial Expression Game Controller",
     subtitle: "Compact CNN & Webcam Game AI",
     tag: "Python • TensorFlow/Keras • OpenCV • GPU training • 2026",
-    github: "https://github.com/LuizCauet/P6-CMPM146",
-    linkText: "GitHub",
+    url: "https://github.com/LuizCauet/P6-CMPM146",
+    linkText: "View on GitHub",
     contentBlocks: [
       "A compact facial-expression classifier connected to a webcam-controlled tic-tac-toe game. Architecture and training experiments improved validation accuracy from 46.1% to 71.5%, while keeping the final model below 150,000 parameters."
     ],
@@ -57,8 +68,8 @@ const projects = {
     title: "The Audition",
     subtitle: "3D Psych-Horror Musical Game",
     tag: "Project Lead & Software Developer • Godot • PyTorch • 2025-Current",
-    github: "https://bhranthrok.itch.io/the-audition-v0",
-    linkText: "itch.io",
+    url: "https://bhranthrok.itch.io/the-audition-v0",
+    linkText: "View on itch.io",
     contentBlocks: [
       "I led a 13-person student team that shipped a Windows demo. I built Godot gameplay systems and connected the game to a website that tracks contestants and winners.",
       "I also built a voting site where listeners compared guitar solos. Their votes supplied the training data for a PyTorch ranker.",
@@ -75,8 +86,8 @@ const projects = {
     title: "SmartQueue",
     subtitle: "Adaptive Spotify Queue System",
     tag: "Next.js • React • Supabase • Spotify SDK • 2025",
-    github: "https://github.com/LuizCauet/smart-queue",
-    linkText: "GitHub",
+    url: "https://github.com/LuizCauet/smart-queue",
+    linkText: "View on GitHub",
     contentBlocks: [
       "SmartQueue is an intelligent queue management system that learns from listening behavior to create personalized Spotify experiences. The application dynamically reorders playlists based on real-time user feedback and contextual signals, creating a listening session that adapts to your mood and preferences.",
       "At its core is a weighted recommendation algorithm with persistent state management. The system tracks user interactions - skips, likes, and listening patterns - to build a model of preferences that improves over time. This canonical state is maintained across sessions, allowing the algorithm to remember what works for each user.",
@@ -101,6 +112,13 @@ const projects = {
 };
 
 const projectCards: Record<string, string> = {
+  speko: `<article class="project-card" tabindex="0" role="link" onclick="window.location.hash='#project/speko'">
+              <img loading="lazy" src="/assets/Speko/grid.webp" alt="Speech recognition models lined up as colorful marbles on a blue racetrack" />
+              <div class="project-overlay">
+                <p class="project-subtitle">Speko Race — speech-to-text routing</p>
+                <p class="project-summary">I built a 3D marble race around a voice recording. Speak a sentence, watch which model Speko picks and see what it heard.</p><p class="project-tech">React · Three.js · Node.js · Express</p>
+              </div>
+            </article>`,
   slugcollective: `<article class="project-card" tabindex="0" role="link" onclick="window.location.hash='#project/slugcollective'">
               <img loading="lazy" src="/assets/Slug Collective/groups.png" alt="Slug Collective production group results with fictional attendees" />
               <div class="project-overlay">
@@ -188,7 +206,7 @@ function renderHomePage() {
             <h2>Selected projects</h2>
           </div>
           <div class="project-cards">
-            ${['slugcollective', 'audition', 'resonance'].map(renderProjectCard).join('')}
+            ${['speko', 'slugcollective', 'audition', 'resonance'].map(renderProjectCard).join('')}
           </div>
           <div class="all-projects-link"><a class="button outline" href="#projects">View all projects ↗</a></div>
         </section>
@@ -369,7 +387,7 @@ function renderProjectsPage() {
         </section>
         <section class="section" aria-label="All projects">
           <div class="project-cards">
-            ${['slugcollective', 'audition', 'resonance', 'expression', 'smartqueue'].map(renderProjectCard).join('')}
+            ${['speko', 'slugcollective', 'audition', 'resonance', 'expression', 'smartqueue'].map(renderProjectCard).join('')}
           </div>
         </section>
       </main>
@@ -435,6 +453,18 @@ function renderAboutPage() {
 }
 
 const engineeringStudies = {
+  speko: {
+    problem: "I wanted to see what happens when I give a speech router a tricky sentence. I tried “I paid four dollars for a pair of pears at Pier Four.” Which model would Speko choose, and how would it spell each word?",
+    scope: "I built the audio capture, the Express integration with Speko and the 3D race in React Three Fiber. Speko selects the model for the recording.",
+    architecture: "The browser converts a recording or upload to 16 kHz mono WAV. An Express server sends the clip to Speko and returns the transcript and model identity. The race uses that response to determine the winner.",
+    flow: ["Record or upload", "Convert to WAV", "Route through Speko", "Animate the race", "Compare transcripts"],
+    decisions: [
+      ["Give the obstacles a meaning", "Published rankings for quality, latency and cost give marbles an advantage at different obstacles. The race illustrates those tradeoffs. Finish times are simulated."],
+      ["Verify the winner", "The model named in the live response gets the crown, even if it was missing from the original lineup. If transcription fails, the race ends without a winner."]
+    ],
+    results: "Speko chose Soniox stt-rt-v5 for my recording. Its transcript kept “pair of pears” intact and wrote “$4” and “Pier 4.” Another model spelled out both numbers. The podium lets you compare those choices on the same clip.",
+    next: "Repeat the comparison across speakers and background noise, scoring transcription errors separately from differences in number formatting."
+  },
   "slugcollective": {
     "problem": "Members of the music collective I founded need an easier way to find collaborators and form production groups at meetings. Shared listening offers a concrete starting point for a conversation or a track.",
     "scope": "End-to-end product and backend development: discovery, music imports, authentication, private messaging, event attendance, grouping, and deployment.",
@@ -637,7 +667,8 @@ function renderProjectPage(projectKey: string) {
           <h1>${project.title}</h1>
           <p class="subtitle">${project.subtitle}</p>
           <div class="project-actions">
-            <a class="button" href="${project.github}" target="_blank" rel="noreferrer">View on ${project.linkText}</a>
+            <a class="button" href="${project.url}" target="_blank" rel="noreferrer">${project.linkText}</a>
+            ${projectKey === 'speko' ? '<a class="button outline" href="https://www.linkedin.com/feed/update/urn:li:activity:7533802262373130240/" target="_blank" rel="noreferrer">Watch demo on LinkedIn</a>' : ''}
             ${projectKey === 'slugcollective' ? '<a class="button outline" href="https://beta.slugcollective.workers.dev/" target="_blank" rel="noreferrer">Open live beta · club sign-in required</a>' : ''}
             ${projectKey === 'slugcollective' ? '<a class="button outline" href="https://github.com/LuizCauet/slug-collective/actions/runs/41967058543/job/127046389319" target="_blank" rel="noreferrer">View test run</a>' : ''}
             ${projectKey === 'resonance' ? '<a class="button outline" href="https://youtu.be/h_kILWrje5k" target="_blank" rel="noreferrer">Watch demo</a>' : ''}
