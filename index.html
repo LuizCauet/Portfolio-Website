@@ -7,12 +7,14 @@
     <title>Luiz Blum — Software Engineer</title>
     <meta
       name="description"
-      content="Luiz Blum, software engineer at UC Santa Cruz. Projects in audio software, backend systems, machine learning and games."
+      content="Luiz Blum builds backend systems, music software and games. UC Santa Cruz Computer Engineering student seeking full-time software engineering roles starting March 2027."
     />
     <link rel="icon" href="/star.svg" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <noscript><style>.sculpture { display: none; } .hero { display: block; }</style></noscript>
     <script type="module" src="/src/main.js"></script>
   </head>
-  <body>
+  <body id="top">
     <svg
       xmlns="http://www.w3.org/2000/svg"
       style="display: none"
@@ -56,8 +58,8 @@
       </symbol>
     </svg>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="wrap" id="top">
-      <a class="brand" href="#top" aria-label="Luiz Blum home">LB</a>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Luiz Blum home" inert>LB</a>
       <nav aria-label="Main">
         <a href="#work">Work</a><a href="#experience">Experience</a
         ><a href="#about">About</a
@@ -76,9 +78,9 @@
           <h1>Luiz Blum</h1>
           <div class="eyebrow"><i></i>Software engineer</div>
           <p>
-            Building backend systems and machine learning tools for music and
-            games. Studying computer engineering at UC Santa Cruz, graduating
-            March 2027.
+            Backend engineering is my focus, and music is where many of my
+            projects start. I’m studying computer engineering at UC Santa Cruz
+            and looking for full-time work starting in March 2027.
           </p>
           <div class="actions">
             <a class="primary" href="mailto:luizcauetcastilla@gmail.com"
@@ -99,7 +101,9 @@
           </div>
         </div>
         <figure class="sculpture">
+          <button id="spin" type="button" aria-controls="surface" hidden>Pause spin</button>
           <canvas
+            id="surface"
             tabindex="0"
             role="group"
             aria-label="Synthesizer wavetable. Each row blends a different mix of harmonics. Drag or use arrow keys to rotate. Home resets the view."
@@ -127,7 +131,7 @@
               <a class="explain" href="#project/wavetable">How it works</a>
             </div>
             <span id="instructions"
-              >Drag to rotate. Move the slider to change the tone.</span
+              >Hold and drag to rotate. Move the slider to change the tone.</span
             >
             <span id="audio-error" role="status"></span>
           </figcaption>
@@ -136,9 +140,9 @@
       <section id="work" class="section">
         <div class="heading">
           <h2>Selected work</h2>
-          <button id="all" aria-expanded="false" aria-controls="cards"></button>
+          <button id="all" hidden aria-expanded="false" aria-controls="cards"></button>
         </div>
-        <div id="cards"></div>
+        <div id="cards"><!-- project cards --></div>
       </section>
       <section id="experience" class="section info">
         <h2>Experience</h2>
@@ -213,9 +217,9 @@
               <h3>Augmented Design Lab</h3>
               <b>AI and machine learning research participant</b>
               <p>
-                Developed a TypeScript editor that lets game designers reuse map
-                generation rules. Used Z3 to ensure every generated map had a
-                path from entrance to exit.
+                Built a TypeScript editor so designers could reuse map rules across
+                sessions. That made repeated prompts about 10× faster to set up
+                by my estimate. Z3 checked each map for a path to the exit.
               </p>
             </div>
           </article>
@@ -225,13 +229,21 @@
         <h2>About me</h2>
         <div>
           <p>
-            On production nights at The Slug Collective, musicians scan a QR
-            code, meet their group and start a track together. I founded the
-            club at UC Santa Cruz and built the app we use to form those groups.
+            On a Slug Collective production night, the idea is to meet someone
+            and make a track together before you go home. That’s why I started
+            the club at UC Santa Cruz. It’s also how matching people by their
+            favorite artists became a programming project.
           </p>
           <p>
-            At UCSC, my focus is systems programming and my minor is computer
-            science. Outside of class, I’m usually making music, looking for new
+            At UCSC, my specialty is systems programming and my minor is computer
+            science. One bug from that coursework stuck with me. Files uploaded
+            to the C HTTP server a classmate and I built sometimes came out
+            truncated. The fix was in my parser, which needed to buffer partial
+            socket reads. Our server passed all eight transfer cases and both
+            Valgrind checks.
+          </p>
+          <p>
+            Outside of class, I’m usually making music, looking for new
             artists or playing games. Guitar Hero and Geometry Dash are two
             longtime favorites.
           </p>
@@ -241,7 +253,7 @@
         </div>
       </section>
     </main>
-    <main class="wrap study" id="study" hidden></main>
+    <main class="wrap study" id="study" tabindex="-1" hidden></main>
     <footer class="wrap">
       <span>© 2026 Luiz Blum</span><a href="#top">Back to top ↑</a>
     </footer>

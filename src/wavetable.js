@@ -1,30 +1,45 @@
+import { createRenderer } from "./surface.js";
 import { makeWave } from "./signal.js";
 import { createPlayer } from "./voice.js";
 (() => {
-  const canvas = document.querySelector("canvas"),
-    ctx = canvas.getContext("2d");
-  const points = [],
-    view = [-0.55, 0.59, -0.13];
+  const canvas = document.querySelector("canvas");
+  const view = [-0.55, 0.59, -0.13];
   let [yaw, pitch] = view,
     frame = 0;
   const slider = document.querySelector("#wave"),
     button = document.querySelector("#listen");
   const rows = Number(slider.max),
     bank = Array.from({ length: rows }, (_, i) => makeWave(i / (rows - 1)));
-  const samples = bank[0].length + 1;
   const selected = () => Number(slider.value) - 1;
   const wave = () => bank[selected()];
-  function wavetable() {
-    bank.forEach((values, j) => {
-      for (let i = 0; i < samples; i++) {
-        points.push([
-          (i / (samples - 1) - 0.5) * 6.6,
-          -values[i % values.length],
-          (j / (rows - 1) - 0.5) * 4.8,
-        ]);
-      }
-    });
+  const spin = document.querySelector("#spin");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const radiansPerMs = (2 * Math.PI) / 30000;
+  let spinning = !reducedMotion.matches;
+  let visible = false;
+  let start = null;
+  let previousTime = null;
+
+  function syncSpin() {
+    spin.textContent = spinning ? "Pause spin" : "Start spin";
+    previousTime = null;
+    invalidate();
   }
+  spin.hidden = false;
+  spin.onclick = () => {
+    spinning = !spinning;
+    syncSpin();
+  };
+  reducedMotion.addEventListener("change", () => {
+    spinning = !reducedMotion.matches;
+    syncSpin();
+  });
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    syncSpin();
+  }).observe(canvas);
+  document.addEventListener("visibilitychange", syncSpin);
+  window.addEventListener("hashchange", syncSpin);
   function playing(active) {
     button.dataset.playing = String(active);
     button.setAttribute(
@@ -72,106 +87,106 @@ import { createPlayer } from "./voice.js";
   }
   slider.oninput = update;
   window.addEventListener("pageshow", update);
-  function drawTable(p, w, h) {
-    let l = Infinity,
-      r = -Infinity,
-      t = Infinity,
-      b = -Infinity;
-    for (const [x, y] of p) {
-      l = Math.min(l, x);
-      r = Math.max(r, x);
-      t = Math.min(t, y);
-      b = Math.max(b, y);
+  // Keep at most one pending view. A slow frame should never queue old drag positions.
+  function surfaceRenderer() {
+    if (!canvas.transferControlToOffscreen || typeof Worker === "undefined") {
+      const paint = createRenderer(canvas, bank, view[2]);
+      return (pose) => {
+        const before = performance.now();
+        paint(pose);
+        measureFrame(performance.now() - before);
+      };
     }
-    const scale = Math.min((w - 14) / (r - l), (h - 18) / (b - t));
-    ctx.translate(w / 2 - ((l + r) * scale) / 2, h / 2 - ((t + b) * scale) / 2);
-    ctx.scale(scale, scale);
-    ctx.lineJoin = "round";
-    const reverse = Math.cos(yaw) * Math.cos(pitch) < 0;
-    function trace(row, backwards, begin) {
-      for (let i = 0; i < samples; i++) {
-        const [x, y] = p[row * samples + (backwards ? samples - 1 - i : i)];
-        if (begin && i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
+
+    const worker = new Worker(new URL("./surface-worker.js", import.meta.url), {
+      type: "module",
+    });
+    const surface = canvas.transferControlToOffscreen();
+    worker.postMessage({ canvas: surface, bank, roll: view[2] }, [surface]);
+    let busy = false;
+    let sentAt = 0;
+    let pending = null;
+    function send(pose) {
+      if (busy) {
+        pending = pose;
+        return;
       }
+      sentAt = performance.now();
+      busy = true;
+      worker.postMessage(pose);
     }
-    for (let j = 0; j < rows; j++) {
-      const row = reverse ? rows - 1 - j : j;
-      if (j) {
-        ctx.beginPath();
-        trace(row + (reverse ? 1 : -1), false, true);
-        trace(row, true, false);
-        ctx.fillStyle = "#f2f4ff";
-        ctx.fill();
-        ctx.strokeStyle = "#2349fa";
-        ctx.lineWidth = Math.max(0.85, w / 400) / scale;
-        ctx.stroke();
+    worker.onmessage = () => {
+      measureFrame(performance.now() - sentAt);
+      busy = false;
+      if (pending) {
+        const latest = pending;
+        pending = null;
+        send(latest);
       }
-      ctx.beginPath();
-      trace(row, false, true);
-      ctx.strokeStyle = "#1739ee";
-      ctx.lineWidth = Math.max(1.1, w / 302) / scale;
-      ctx.stroke();
-    }
-    // Show the entire selected cycle even where another row passes in front.
-    ctx.beginPath();
-    trace(selected(), false, true);
-    ctx.strokeStyle = "#fafaf7";
-    ctx.lineWidth = 5 / scale;
-    ctx.stroke();
-    ctx.strokeStyle = "#141516";
-    ctx.lineWidth = 2.3 / scale;
-    ctx.stroke();
+    };
+    return send;
   }
-  const turn = (a, b, t) => [
-    a * Math.cos(t) - b * Math.sin(t),
-    a * Math.sin(t) + b * Math.cos(t),
-  ];
-  function draw() {
+  let motionScale = 2.5;
+  let measuredFrames = 0;
+  let slowFrames = 0;
+  const render = surfaceRenderer();
+
+  // On slower canvases, trade a little pixel density for steadier motion.
+  // Use full resolution again whenever the surface is still.
+  function measureFrame(elapsed) {
+    if (elapsed > 18) slowFrames++;
+    if (++measuredFrames < 20) return;
+    if (slowFrames >= 6)
+      motionScale = Math.max(1, Math.min(devicePixelRatio, motionScale) * 0.75);
+    measuredFrames = 0;
+    slowFrames = 0;
+  }
+
+  function draw(time) {
     frame = 0;
     const w = canvas.clientWidth,
       h = canvas.clientHeight;
     if (!w || !h) return;
-    const d = Math.min(devicePixelRatio || 1, 2.5);
-    if (
-      canvas.width !== Math.round(w * d) ||
-      canvas.height !== Math.round(h * d)
-    ) {
-      canvas.width = Math.round(w * d);
-      canvas.height = Math.round(h * d);
+    const rotating = spinning && visible && !start &&
+      !document.hidden && !document.querySelector("dialog[open]");
+    if (rotating) {
+      if (previousTime !== null) {
+        const elapsed = time - previousTime;
+        yaw += radiansPerMs * Math.min(elapsed, 64);
+      }
+      previousTime = time;
+      invalidate();
+    } else {
+      previousTime = null;
     }
-    ctx.resetTransform();
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.scale(d, d);
-    const p = points.map(([x, y, z]) => {
-      [x, z] = turn(x, z, yaw);
-      [y, z] = turn(y, z, pitch);
-      [x, y] = turn(x, y, view[2]);
-      return [x, y, z];
-    });
-    drawTable(p, w, h);
+    const d = Math.min(devicePixelRatio || 1, rotating || start ? motionScale : 2.5);
+    render({ w, h, d, yaw, pitch, selected: selected() });
   }
   function invalidate() {
     if (!frame) frame = requestAnimationFrame(draw);
   }
-  wavetable();
-  draw();
+  syncSpin();
   new ResizeObserver(invalidate).observe(canvas);
-  let start;
   canvas.onpointerdown = (e) => {
-    if (!e.isPrimary) return;
+    if (!e.isPrimary || e.button !== 0 || start) return;
     canvas.setPointerCapture(e.pointerId);
-    start = [e.clientX, e.clientY, yaw, pitch];
+    start = { id: e.pointerId, x: e.clientX, y: e.clientY, yaw, pitch };
+    previousTime = null;
   };
   canvas.onpointermove = (e) => {
-    if (!start || !canvas.hasPointerCapture(e.pointerId)) return;
-    yaw = start[2] + (e.clientX - start[0]) * 0.011;
-    pitch = start[3] + (e.clientY - start[1]) * 0.011;
+    if (start?.id !== e.pointerId) return;
+    yaw = start.yaw + (e.clientX - start.x) * 0.011;
+    pitch = start.pitch + (e.clientY - start.y) * 0.011;
     invalidate();
   };
-  canvas.onlostpointercapture = () => {
+  function release(e) {
+    if (start?.id !== e.pointerId) return;
     start = null;
-  };
+    invalidate();
+  }
+  canvas.onpointerup = release;
+  canvas.onpointercancel = release;
+  canvas.onlostpointercapture = release;
   canvas.onkeydown = (e) => {
     switch (e.key) {
       case "ArrowLeft":

@@ -1,9 +1,9 @@
 const engineeringStudies = {
   speko: {
     problem:
-      "I wanted to see what happens when I give a speech router a tricky sentence. I tried “I paid four dollars for a pair of pears at Pier Four.” Which model would Speko choose, and how would it spell each word?",
+      "“I paid four dollars for a pair of pears at Pier Four.” Say that out loud and a speech recognizer has a few decisions to make. Which model would Speko choose, and how would it spell each word?",
     scope:
-      "I built the audio capture, the Express integration with Speko and the 3D race in React Three Fiber. Speko selects the model for the recording.",
+      "Speko chooses the model. My part was capturing the audio, connecting Express to Speko and turning the response into a race in React Three Fiber.",
     architecture:
       "The browser converts a recording or upload to 16 kHz mono WAV. An Express server sends the clip to Speko and returns the transcript and model identity. The race uses that response to determine the winner.",
     flow: [
@@ -29,9 +29,9 @@ const engineeringStudies = {
   },
   slugcollective: {
     problem:
-      "Members of the music collective I founded need an easier way to find collaborators and form production groups at meetings. Shared listening offers a concrete starting point for a conversation or a track.",
+      "The music club I founded at UC Santa Cruz grew to over 100 members. On production nights, hosts need to see who actually showed up and find people who might enjoy making a track together. A QR check-in gives them the roster. Shared artists give them a first draft of the groups.",
     scope:
-      "End-to-end product and backend development: discovery, music imports, authentication, private messaging, event attendance, grouping, and deployment.",
+      "From the browser to the database, the app was my responsibility. That included sign-in, music imports, private chat, the host tools and deployment to Cloudflare Workers.",
     flow: [
       "Saved music taste",
       "QR event join",
@@ -43,8 +43,12 @@ const engineeringStudies = {
       "A responsive JavaScript client calls an authenticated Cloudflare Worker API backed by D1 / SQLite. Discord OAuth establishes identity, and club invites gate first-time registration. Spotify export parsing runs in a browser Web Worker; only reviewed artist aggregates are saved. Versioned event drafts separate host edits from published assignments.",
     decisions: [
       [
+        "Make retries safe across conversations",
+        "Each retry carries the original client message ID. SQLite enforces uniqueness on that ID paired with the sender, so concurrent requests can create only one row. The integration test checks both sides of that rule. The recipient sees one message, and reusing the ID in a different conversation returns HTTP 409. <a href='https://github.com/LuizCauet/slug-collective/blob/a43db7545d0919c2ca794107fd43dd5bacd00720/db/schema.js#L9'>See the unique index</a>.",
+      ],
+      [
         "Keep matching explainable",
-        "Shared artists receive community-frequency weights, with uncommon artists contributing more. Event grouping prioritizes artist overlap and uses genres as a fallback. This is a deterministic scoring baseline and bounded grouping heuristic, not a trained ML model or a claimed globally optimal partition.",
+        "Shared artists receive community-frequency weights, with uncommon artists contributing more. Event grouping prioritizes artist overlap and uses genres as a fallback. This gives hosts a starting point even when two people have no favorite artists in common.",
       ],
       [
         "Review drafts before changing the room",
@@ -60,8 +64,9 @@ const engineeringStudies = {
       ],
     ],
     results:
-      "I tested event grouping on simulated rosters of 50, 100 and 200. In a separate D1 integration test, four concurrent sends with the same request ID stored one chat message. The November 5 CI run passed all 123 tests.",
-    next: "Evaluate match relevance with opt-in feedback, measure grouping performance on larger rosters in the deployed environment, and validate the event workflow during club sessions. Community size is not a measured app adoption count.",
+      "Grouping tests covered simulated rosters of 50, 100 and 200 people. The <a href='https://github.com/LuizCauet/slug-collective/actions/runs/41967058543/job/127046389319'>November 5 CI run</a> passed 123 tests, including the concurrent chat test.",
+    next:
+      "Do people who share favorite artists actually enjoy working together? Feedback after a session would help answer that. Larger rosters would also be useful for timing the grouping algorithm in the deployed app.",
   },
 
   expression: {
@@ -104,12 +109,13 @@ const engineeringStudies = {
     problem:
       "Musicians describe sounds by character, but preset libraries are organized by names and categories. Resonance connects those descriptions to synthesizer presets through semantic retrieval.",
     scope:
-      "I co-designed the retrieval-augmented generation (RAG) pipeline, connected the Next.js search interface to CLAP and pgvector, and built the Python/FastAPI endpoint that applies preset edits and returns WAV previews.",
+      "I co-designed the retrieval-augmented generation pipeline. A teammate built the initial retrieval service. From there, I <a href='https://github.com/andrewweckwerth/Resonance/commit/7d3e2218643b98ad07ae96076f7cc3f922b64f2a'>connected the Next.js client to search</a> and <a href='https://github.com/andrewweckwerth/Resonance/commit/9af9adb88251ac3942925e0ba5e977f3ec203d0d'>built the FastAPI edit and preview endpoint</a>.",
     flow: [
       "Natural-language prompt",
       "CLAP embedding",
       "Vector similarity search",
-      "Matching presets",
+      "Five presets",
+      "Edit and hear a WAV",
     ],
     architecture:
       "CLAP embeds a sound description and pgvector retrieves five matching presets. For follow-up edits, an LLM proposes parameter changes. The API applies them to the selected preset and requests a new audio preview.",
@@ -119,23 +125,23 @@ const engineeringStudies = {
         "CLAP places text and audio in a shared representation, enabling semantic retrieval instead of requiring exact preset names. Results depend on how well the embeddings capture the sound characteristics in the prompt.",
       ],
       [
-        "A Python API boundary",
-        "FastAPI exposes the ML workflow to the Next.js client, keeping embedding and retrieval logic in the backend while the interface handles interaction.",
+        "Keep audio rendering off the event loop",
+        "Rendering a synth note is synchronous. Running the renderer in an executor leaves the FastAPI event loop free to serve other requests while the musician waits. The endpoint returns the edited preset, the parameter changes and, when rendering succeeds, a WAV preview.",
       ],
       [
         "Containerized deployment",
-        "Docker packages the ML workflow for the cloud VM. Packaging the workflow keeps its dependencies together across development and deployment.",
+        "The Docker image bundles the ML dependencies so the cloud VM runs the same stack as the development environment.",
       ],
     ],
     results:
-      "I estimate it took 4–5 seconds to type a sound description and see matches, compared with about 60 seconds of manual browsing.",
+      "Finding a promising preset used to take me about a minute of browsing. With Resonance, typing a description and seeing the first matches took roughly 4–5 seconds. Both figures are estimates from personal use.",
     next: "Measure how often musicians find a suitable preset in the first five results and time the same search tasks across both workflows.",
   },
   smartqueue: {
     problem:
-      "Static playlists do not respond to changing listening preferences. SmartQueue adapts queue ordering using skips, likes, and listening patterns, with preferences retained across sessions.",
+      "A skip might mean “never again” or just “not right now.” How much should one skip change the rest of the queue, and how much should it matter tomorrow?",
     scope:
-      "Recommendation logic, persistent user state, authenticated access, and Spotify playback controls.",
+      "The project covered the player, Spotify sign-in and playback, and the scoring logic that turns saved listening history into a new track order.",
     flow: [
       "Listening interactions",
       "Preference state",
@@ -148,11 +154,11 @@ const engineeringStudies = {
     decisions: [
       [
         "Weighted recommendations",
-        "An explicit weighted algorithm connects listening signals to queue ordering. The scoring logic stays explicit: listening signals influence ordering through weights that can be inspected and adjusted.",
+        "With an explicit weight for each signal, it’s possible to trace why a track moved and tune how much a skip or a like counts.",
       ],
       [
         "Persist preferences across sessions",
-        "Stored interaction history allows the queue to use prior preferences instead of starting over each session. This makes persistent state part of the recommendation workflow.",
+        "PostgreSQL keeps the listening history between sessions, so yesterday’s likes can still affect today’s queue.",
       ],
       [
         "User-scoped access policies",
@@ -160,23 +166,24 @@ const engineeringStudies = {
       ],
     ],
     results:
-      "The application supports adaptive queue ordering, persistent preferences, library browsing, and search. I use it daily. Daily use provides a practical feedback loop for refining the queue experience.",
-    next: "Useful next validation would compare skip rates against an unchanged queue and test state consistency across reconnects and concurrent sessions. ",
+      "The player supports library search and queue edits, and listening preferences carry over between sessions. Whether that leads to fewer skips is still an open question.",
+    next:
+      "Compare skip rates against an unchanged queue. Then try reconnecting and playing from two sessions at once to check that both see the same preferences.",
   },
   audition: {
     problem:
-      "The Audition needs opponent guitar solos that feel intelligent and threatening. The Hendrix Engine is designed to optimize for the game's fictional investor: a deliberately narrow definition of impressive music, rather than a general model of musical creativity.",
+      "In our game, a fictional investor judges guitar solos. I wanted the opponent to play something that would impress that particular judge. Could we learn that narrow preference from listeners choosing between pairs of solos?",
     scope:
-      "I led the 13-person game team, wrote Godot gameplay code and built the listener voting site and PyTorch ranker. The team shipped a Windows demo.",
+      "As project lead and one of the gameplay programmers, I helped take the Windows demo through release. For the separate ranking experiment, I built the voting site and trained the PyTorch model. Connecting a solo generator to Godot is still proposed work.",
     flow: [
-      "Ranked solo sequences",
-      "Feature extraction",
-      "Learned fitness model",
-      "Genetic search",
-      "Solo sequence → Godot",
+      "100 guitar solos",
+      "768 pairwise votes",
+      "Listener Elo scores",
+      "Train a ranker",
+      "Compare held-out ranks",
     ],
     architecture:
-      "The proposed pipeline starts with synthetic and musician-created solo sequences. Human pairwise comparisons establish preference rankings; extracted musical features train a model that becomes the genetic algorithm's fitness function. Selection, crossover, and mutation then search for high-scoring solos. A local FastAPI service is planned to expose generation to Godot through HTTP.",
+      "The ranking experiment is the first part of a proposed generator. The full design starts with synthetic and musician-created solo sequences. Human pairwise comparisons establish preference rankings; extracted musical features train a model that becomes the genetic algorithm's fitness function. Selection, crossover, and mutation then search for high-scoring solos. A local FastAPI service is planned to expose generation to Godot through HTTP.",
     decisions: [
       [
         "Represent music as discrete events",
@@ -188,7 +195,7 @@ const engineeringStudies = {
       ],
       [
         "Collect pairwise judgments",
-        "I built a comparison website and sequence database to collect listener preferences between pairs of solos. The workflow stores sequences and maintains Elo ratings, wins, losses, and match counts, turning judgments under the investor criteria into ranking data for the model.",
+        "Listeners hear two solos at a time and pick the one that would impress the investor. The voting site stores each sequence and tracks wins, losses, match counts and Elo ratings. Those ratings give the model a ranking to learn from.",
       ],
       [
         "Expose generation through local HTTP",
@@ -202,40 +209,25 @@ const engineeringStudies = {
 };
 
 function renderRankingEvidence() {
-  return '<figure class="engineering-evidence"><img loading="lazy" src="/assets/The Audition/Hendrix-Rankings.png" alt="Hendrix Comparison dashboard showing 100 solo sequences, 768 comparisons, and an Elo-ranked sequence table"><figcaption><strong>Custom ranking website and sequence database.</strong> The dashboard stores solo sequences and tracks ratings, wins, losses, and comparison counts. This snapshot shows 100 sequences and 768 comparisons; 58% is progress toward the estimated comparison target.</figcaption></figure>';
+  return '<figure class="engineering-evidence"><a href="/assets/The Audition/Hendrix-Rankings.png" target="_blank" rel="noopener" aria-label="Open the full ranking dashboard in a new tab"><img loading="lazy" src="/assets/The Audition/Hendrix-Rankings.png" alt="Hendrix Comparison dashboard showing 100 solo sequences, 768 comparisons, and an Elo-ranked sequence table"></a><figcaption><strong>Custom ranking website and sequence database.</strong> The dashboard stores solo sequences and tracks ratings, wins, losses, and comparison counts. This snapshot shows 100 sequences and 768 comparisons; 58% is progress toward the estimated comparison target.</figcaption></figure>';
 }
 
 export function renderEngineeringStudy(key) {
   const study = engineeringStudies[key];
-  return (
-    '<div class="case-intro"><p class="eyebrow">ENGINEERING CASE STUDY</p><h2>The problem</h2><p>' +
-    study.problem +
-    '</p><dl class="case-scope"><dt>Scope</dt><dd>' +
-    study.scope +
-    "</dd></dl></div>" +
-    '<section class="case-chapter"><div><h2>Architecture</h2><p>' +
-    study.architecture +
-    '</p><ol class="system-flow" aria-label="Conceptual system flow">' +
-    study.flow.map((step) => "<li>" + step + "</li>").join("") +
-    '</ol><p class="diagram-note">Conceptual system flow</p></div></section>' +
-    '<section class="case-chapter"><div><h2>Technical decisions</h2>' +
-    study.decisions
-      .map(
-        (item) =>
-          '<article class="decision"><div><h3>' +
-          item[0] +
-          "</h3><p>" +
-          item[1] +
-          "</p></div></article>",
-      )
-      .join("") +
-    (key === "audition" ? renderRankingEvidence() : "") +
-    "</div></section>" +
-    '<section class="case-chapter"><div><h2>Results</h2><p>' +
-    study.results +
-    "</p>" +
-    '<div class="next-step"><h3>Next validation steps</h3><p>' +
-    study.next +
-    "</p></div></div></section>"
-  );
+  const decisions = study.decisions.map(([title, body]) =>
+    `<article class="decision"><h3>${title}</h3><p>${body}</p></article>`
+  ).join("");
+  return `
+    <section class="case-chapter split"><h2>The problem</h2><div>
+      <p>${study.problem}</p><h3>My role</h3><p>${study.scope}</p>
+    </div></section>
+    <section class="case-chapter split"><h2>Results</h2><p>${study.results}</p></section>
+    <section class="case-chapter split"><h2>${key === "audition" ? "Ranking experiment" : "Architecture"}</h2><div>
+      <ol class="system-flow" aria-label="Workflow">${study.flow.map(step => `<li>${step}</li>`).join("")}</ol>
+      <p>${study.architecture}</p>
+    </div></section>
+    <section class="case-chapter split"><h2>Technical decisions</h2><div>
+      ${decisions}${key === "audition" ? renderRankingEvidence() : ""}
+    </div></section>
+    <section class="case-chapter split"><h2>What’s next</h2><p>${study.next}</p></section>`;
 }

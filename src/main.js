@@ -1,43 +1,15 @@
 import { renderEngineeringStudy } from "./studies.js";
-import "./style.css";
+import { order, card, icon } from "./cards.js";
 import "./wavetable.js";
 import { makeWave } from "./signal.js";
 import signalSource from "./signal.js?raw";
 import { projects } from "./projects.js";
 const $ = (s) => document.querySelector(s);
-const icon = (name) =>
-  '<svg aria-hidden="true"><use href="#' + name + '"/></svg>';
-const order = [
-  "slugcollective",
-  "resonance",
-  "audition",
-  "speko",
-  "expression",
-  "smartqueue",
-];
-const summary = {
-  slugcollective:
-    "Built group matching and private messaging on Cloudflare Workers. Tested concurrent retries to verify each message is stored once.",
-  resonance:
-    "Connected text search to a pgvector index of synth presets. Built the FastAPI endpoint that turns edits into playable WAV previews.",
-  audition:
-    "Led a 13-person team that shipped a Godot demo. Trained a PyTorch model to rank guitar solos from 768 listener comparisons.",
-  speko:
-    "Visualized speech recognition model selection as a Three.js race with side-by-side transcripts.",
-  expression:
-    "Trained a 141,675-parameter CNN to control tic-tac-toe by webcam, reaching 71.5% validation accuracy.",
-  smartqueue:
-    "Built a Spotify queue that reorders tracks using skips, likes and listening history stored in PostgreSQL.",
-};
 const extra = {
   slugcollective: [
     [
-      "Open club beta (sign-in required)",
-      "https://beta.slugcollective.workers.dev/",
-    ],
-    [
-      "Test run",
-      "https://github.com/LuizCauet/slug-collective/actions/runs/41967058543/job/127046389319",
+      "Read the retry test",
+      "https://github.com/LuizCauet/slug-collective/blob/a43db7545d0919c2ca794107fd43dd5bacd00720/tests/backend.test.js#L114-L123",
     ],
   ],
   resonance: [["Watch demo", "https://youtu.be/h_kILWrje5k"]],
@@ -72,50 +44,31 @@ function waves() {
     "</svg>"
   );
 }
+const waveArt = waves();
+for (const link of document.querySelectorAll("#cards .card")) {
+  link.href = "#project/" + link.dataset.project;
+}
 function markWave() {
-  const paths = document.querySelectorAll(".waves path");
-  document.querySelector(".waves .selected")?.classList.remove("selected");
-  paths[Number($("#wave").value) - 1]?.classList.add("selected");
+  for (const cover of document.querySelectorAll(".cover.resonance:not(:has(.waves))")) {
+    cover.insertAdjacentHTML("beforeend", waveArt);
+  }
+  for (const cover of document.querySelectorAll(".waves")) {
+    cover.querySelector(".selected")?.classList.remove("selected");
+    cover.children[Number($("#wave").value) - 1]?.classList.add("selected");
+  }
 }
 $("#wave").addEventListener("input", markWave);
 window.addEventListener("pageshow", markWave);
-const covers = {
-  slugcollective:
-    '<img class="slug" src="/assets/Experience Logos/The Slug Collective Logo.png" alt="">',
-  resonance: "<strong>Resonance</strong>" + waves(),
-  audition: "<strong>The Audition</strong>",
-  smartqueue: '<img src="/assets/SmartQueue/c o s m o s.png" alt="">',
-};
 let expanded = false;
 const dialog = $("dialog");
-function card(id) {
-  const p = projects[id];
-  return (
-    '<a class="card" href="#project/' +
-    id +
-    '"><div aria-hidden="true" class="cover ' +
-    id +
-    '">' +
-    (covers[id] || '<img src="' + p.images[0].src + '" alt="">') +
-    '</div><div class="caption"><h3>' +
-    p.title +
-    " " +
-    icon("out") +
-    "</h3><p>" +
-    summary[id] +
-    "</p></div></a>"
-  );
-}
+$("#all").hidden = false;
 function render() {
   $("#work h2").textContent = expanded ? "All projects" : "Selected work";
   $("#all").setAttribute("aria-expanded", String(expanded));
   $("#all").innerHTML = expanded
     ? "Show selected " + icon("left")
     : "All projects (6) " + icon("right");
-  $("#cards").innerHTML = order
-    .slice(0, expanded ? 6 : 3)
-    .map(card)
-    .join("");
+  for (const item of [...$("#cards").children].slice(3)) item.hidden = !expanded;
   markWave();
 }
 $("#all").onclick = (e) => {
@@ -158,15 +111,40 @@ document.addEventListener("click", (e) => {
     fromPage = true;
   }
 });
+const brand = $(".brand");
+const header = $(".site-header");
+const name = $(".intro h1");
+function updateBrand() {
+  const onLanding = !$("#main").hidden &&
+    name.getBoundingClientRect().bottom > header.getBoundingClientRect().bottom;
+  if (brand.inert !== onLanding) brand.inert = onLanding;
+}
+window.addEventListener("scroll", updateBrand, { passive: true });
+window.addEventListener("resize", updateBrand);
+window.addEventListener("pageshow", updateBrand);
+
 function route() {
   const hash = location.hash;
   const id = hash.split("/")[1];
   const project = hash === "#project/" + id && order.includes(id);
+  const returningFromNote = dialog.open && project && opener?.matches(".related a");
   if (dialog.open) dialog.close();
   const wasProject = !$("#study").hidden;
-  $("#main").hidden = project;
-  $("#study").hidden = !project;
-  $(".skip").href = project ? "#study" : "#main";
+  const overlay = hash === "#project/wavetable" && wasProject;
+  $("#main").hidden = project || overlay;
+  $("#study").hidden = !project && !overlay;
+  updateBrand();
+  // A fragment change would leave the current study.
+  $(".skip").onclick = project ? (event) => {
+    event.preventDefault();
+    $("#study").focus();
+    $("#study").scrollIntoView();
+  } : null;
+  $("footer a").onclick = project ? (event) => {
+    event.preventDefault();
+    $(".brand").focus();
+    window.scrollTo(0, 0);
+  } : null;
   document.title = project
     ? projects[id].title + " — Luiz Blum"
     : "Luiz Blum — Software Engineer";
@@ -184,6 +162,7 @@ function route() {
   if (hash === "#home") window.scrollTo(0, 0);
 
   if (hash === "#project/wavetable") {
+    document.title = "How the wavetable works — Luiz Blum";
     const slider = $("#wave"),
       values = makeWave((slider.value - 1) / (slider.max - 1));
     const path = Array.from(
@@ -198,7 +177,7 @@ function route() {
       <p>Each of the 62 lines on the homepage represents a different tone. Here’s one cycle of your selected wave. You can also see it highlighted in blue on the Resonance cover.</p>
       <figure class="cycle"><svg viewBox="0 0 600 160" role="img" aria-label="One cycle of wave ${slider.value}"><path d="M0 80H600" stroke="#c9ccdb"/><path d="${path}"/></svg><figcaption>Wave ${slider.value} of 62 · 200 samples · 220 Hz</figcaption></figure>
       <h3>Drawing and playing the same wave</h3>
-      <p>Canvas plots the samples as a line. Web Audio loops those same samples 220 times per second to play an A. Moving the slider changes the mix of harmonics, so the tone changes while the pitch stays fixed.</p>
+      <p>Canvas draws a smooth curve through every fourth sample so the surface can spin quickly. Web Audio loops all 200 samples 220 times per second to play an A. Moving the slider changes the mix of harmonics, so the tone changes while the pitch stays fixed.</p>
       <details><summary>View the waveform code</summary><pre><code></code></pre></details>
       <h3>Why the slider sounds smooth</h3>
       <p>Switching waves mid-cycle can cause a sudden jump in amplitude that sounds like a click. The player fades between waves over 18 milliseconds. Audio runs independently of the drawing, so rotating the surface leaves the note alone.</p>
@@ -211,6 +190,10 @@ function route() {
   }
   fromPage = false;
   if (!project) return;
+  if (returningFromNote && opener.isConnected) {
+    opener.focus();
+    return;
+  }
   const p = projects[id],
     links = [[p.linkText, p.url], ...(extra[id] || [])];
 
@@ -220,9 +203,11 @@ function route() {
       (i) => !p.images.some((j) => j.src === i.src),
     ),
   ];
+  const lead = images.find((image) => image.src === p.lead);
   $("#study").innerHTML =
-    `<a class="inline" href="#projects">← All projects</a>
-  <header class="study-title"><div class="eyebrow">${p.tag}</div><h1 tabindex="-1">${p.title}</h1><p>${p.subtitle}</p>
+    `<div class="study-nav"><a class="inline" href="#projects">${icon("left")} All projects</a>
+      <a class="inline" href="mailto:luizcauetcastilla@gmail.com">Email Luiz Blum ${icon("mail")}</a></div>
+  <header class="study-title"><div><div class="eyebrow">${p.tag}</div><h1 tabindex="-1">${p.title}</h1><p>${p.subtitle}</p>
   <div class="links">` +
     links
       .map(
@@ -236,35 +221,51 @@ function route() {
           "</a>",
       )
       .join("") +
-    "</div></header>" +
+    `</div></div>${id === "slugcollective" ? retryDiagram() : figure(lead, true)}</header>` +
     renderEngineeringStudy(id) +
     '<section class="case-chapter"><h2>' +
     (id === "expression"
       ? "Experiment evidence"
       : "Interface and implementation") +
     "</h2>" +
+    (id === "slugcollective"
+      ? '<p class="related"><a class="inline" href="https://beta.slugcollective.workers.dev/">Open the club beta (sign-in required) ↗</a></p>'
+      : "") +
     (id === "resonance"
       ? '<p class="related">Curious about synthesis? <a class="inline" href="#project/wavetable">See how the homepage wavetable makes sound</a></p>'
       : "") +
-    images
-      .map(
-        (i) =>
-          '<figure><img loading="lazy" src="' +
-          i.src +
-          '" alt=""><figcaption>' +
-          i.caption +
-          "</figcaption></figure>",
-      )
-      .join("") +
-    '</section><section class="case-chapter"><h2>Other projects</h2><div class="other">' +
+    '<div class="gallery">' +
+    images.filter((image) => image !== lead).map((image) => figure(image)).join("") +
+    '</div></section><section class="case-chapter reach"><h2>Get in touch</h2><div><p>Interested in the implementation or hiring for your team? I’m available for full-time software engineering work starting in March 2027.</p><a class="inline" href="mailto:luizcauetcastilla@gmail.com">luizcauetcastilla@gmail.com ' + icon("mail") + '</a></div></section><section class="case-chapter"><h2>Other projects</h2><div class="other">' +
     order
       .filter((key) => key !== id)
-      .map(card)
+      .map(key => card(key))
       .join("") +
     "</div></section>";
+  markWave();
   window.scrollTo(0, 0);
   $("#study h1").focus({ preventScroll: true });
 }
+function figure(image, eager = false) {
+  return `<figure><a href="${image.src}" target="_blank" rel="noopener" aria-label="Open full image in a new tab. ${image.caption}">
+    <img loading="${eager ? "eager" : "lazy"}" src="${image.src}" alt=""></a>
+    <figcaption>${image.caption}</figcaption></figure>`;
+}
+
+function retryDiagram() {
+  return `<figure class="retry">
+    <svg viewBox="0 0 500 286" role="img" aria-label="Four concurrent sends with the same sender and client message ID converge on one stored SQLite row.">
+      <g class="traces">
+        ${[75,121,167,213].map(y => `<path d="M76 ${y} H140 C232 ${y} 230 144 330 144 H420"/><circle cx="76" cy="${y}" r="8"/>`).join("")}
+        <circle cx="420" cy="144" r="12"/>
+      </g>
+      <text x="42" y="40">4 sends</text><text x="458" y="40" text-anchor="end">1 stored message</text>
+      <text class="key" x="250" y="260" text-anchor="middle">UNIQUE (sender_id, client_id)</text>
+    </svg>
+    <figcaption>All four requests returned the same message ID in the D1 integration test.</figcaption>
+  </figure>`;
+}
+
 function openDetail() {
   if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;

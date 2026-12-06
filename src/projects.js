@@ -1,8 +1,9 @@
 export const projects = {
   speko: {
     title: "Speko Race",
-    subtitle:
-      "Record a sentence and watch speech recognition models race as marbles. The winner is the model Speko picked to transcribe your voice.",
+    lead: "/assets/Speko/finish.webp",
+    summary: "Record a sentence and watch speech recognition models race as marbles in Three.js. The podium shows how each model heard you.",
+    subtitle: "Your voice decides which marble wins. Speko picks a transcription model for the recording, and a simulated race shows that choice alongside competing transcripts.",
     tag: "React • Three.js • Node.js • Express • 2026",
     url: "https://speko-race.vercel.app/",
     linkText: "Try Speko Race",
@@ -21,38 +22,33 @@ export const projects = {
   },
   slugcollective: {
     title: "Slug Collective",
-    subtitle: "Music Community & Production Groups",
-    tag: "JavaScript • Cloudflare Workers • D1 / SQLite • 2026",
+    summary: "A Cloudflare Workers app matches musicians by shared taste. Its chat handles retries even when four copies of the same message arrive at once.",
+    subtitle: "What happens if a chat message reaches the server but the sender never gets a reply? In this app for matching musicians, a SQLite constraint lets the sender retry without filling someone’s inbox with duplicates.",
+    tag: "Cloudflare Workers • SQLite • 2026",
     url: "https://github.com/LuizCauet/slug-collective",
     linkText: "View on GitHub",
-    contentBlocks: [
-      "A deployed community app for UC Santa Cruz musicians and creatives, with shared-taste discovery, private messaging, and QR-based production groups.",
-    ],
     images: [
       {
         src: "/assets/Slug Collective/people.png",
         caption:
-          "Shared-taste discovery / fictional members in an isolated local database; no real member profiles or messages are shown.",
+          "Members can find collaborators through shared artists. Both screenshots use fictional profiles.",
       },
       {
         src: "/assets/Slug Collective/groups.png",
         caption:
-          "Production groups / fictional local attendees see their own group first, with an option to view all groups.",
+          "Attendees see their own group first and can browse the rest of the room.",
       },
     ],
     extraImages: [],
   },
   resonance: {
     title: "Resonance",
-    subtitle: "Text-to-Synth Preset Generator",
-    tag: "ML • Python • RAG • FastAPI • 2026",
+    lead: "/assets/Resonance/Resonance_Chat.png",
+    summary: "Describe a sound and hear five matching synth presets. A pgvector search finds the candidates, and a FastAPI endpoint turns edits into playable audio.",
+    subtitle: "A musician can ask for a warm bass sound, pick a preset and ask for a brighter attack. The preview API renders the edited preset as a WAV so they can hear the difference.",
+    tag: "Next.js • FastAPI • pgvector • 2026",
     url: "https://github.com/andrewweckwerth/Resonance",
     linkText: "View on GitHub",
-    contentBlocks: [
-      "Describe a sound to find five synthesizer presets, then ask for a change and audition the result.",
-      "Co-designed the RAG pipeline and connected the Next.js client to CLAP vector search in PostgreSQL with pgvector.",
-      "Built the FastAPI endpoint that applies LLM-generated parameter edits and returns a fresh WAV preview.",
-    ],
     images: [
       {
         src: "/assets/Resonance/Resonance_Landing.png",
@@ -60,7 +56,7 @@ export const projects = {
       },
       {
         src: "/assets/Resonance/Resonance_Chat.png",
-        caption: "Resonance / conversational sound search and preset results",
+        caption: "The search interface returns five presets to try.",
       },
       {
         src: "/assets/Resonance/Resonance_Browse.png",
@@ -76,13 +72,12 @@ export const projects = {
   },
   expression: {
     title: "Facial Expression Game Controller",
-    subtitle: "Compact CNN & Webcam Game AI",
+    lead: "/assets/Facial Expression/context-layer-long-comparison.png",
+    summary: "Facial expressions control a game of tic-tac-toe by webcam. Adding a fifth convolutional layer raised validation accuracy from 62.6% to 71.5%.",
+    subtitle: "Our webcam controller had to recognize three expressions with fewer than 150,000 model parameters. The final network fit the budget and beat the four-layer baseline by 8.9 percentage points on validation images.",
     tag: "Python • TensorFlow/Keras • OpenCV • GPU training • 2026",
     url: "https://github.com/LuizCauet/P6-CMPM146",
     linkText: "View on GitHub",
-    contentBlocks: [
-      "A compact facial-expression classifier connected to a webcam-controlled tic-tac-toe game. Architecture and training experiments improved validation accuracy from 46.1% to 71.5%, while keeping the final model below 150,000 parameters.",
-    ],
     images: [
       {
         src: "/assets/Facial Expression/context-long-run-curves.png",
@@ -99,14 +94,12 @@ export const projects = {
   },
   audition: {
     title: "The Audition",
-    subtitle: "3D Psych-Horror Musical Game",
-    tag: "Project Lead & Software Developer • Godot • PyTorch • 2025-Current",
+    lead: "/assets/The Audition/Stage.png",
+    summary: "As project lead, I helped a 13-person team ship a musical horror demo in Godot. A separate PyTorch model learned to rank guitar solos from 768 listener comparisons.",
+    subtitle: "Our 13-person student team shipped a Windows horror demo about a guitar competition. The game raised a question worth testing on its own. Could a model learn which solos listeners would pick?",
+    tag: "Godot • PyTorch • 2025–present",
     url: "https://bhranthrok.itch.io/the-audition-v0",
     linkText: "View on itch.io",
-    contentBlocks: [
-      "Led a 13-person student team that shipped a Windows demo. Built Godot gameplay systems and connected the game to a website that tracks contestants and winners.",
-      "Built a voting site where listeners compared guitar solos. Their votes supplied the training data for a PyTorch ranker.",
-    ],
     images: [
       {
         src: "/assets/The Audition/Main Screen.png",
@@ -122,23 +115,19 @@ export const projects = {
       },
       {
         src: "/assets/The Audition/Stage.png",
-        caption: "The Audition / performance stage",
+        caption: "The performance stage in our Windows demo.",
       },
     ],
     extraImages: [],
   },
   smartqueue: {
     title: "SmartQueue",
-    subtitle: "Adaptive Spotify Queue System",
+    lead: "/assets/SmartQueue/Default Player.png",
+    summary: "This Spotify queue remembers what you skip. Likes and listening history in PostgreSQL help decide what plays next.",
+    subtitle: "Skipping the same song over and over got old. SmartQueue uses that feedback to reorder upcoming tracks and remembers it the next time you open the player.",
     tag: "Next.js • React • Supabase • Spotify SDK • 2025",
     url: "https://github.com/LuizCauet/smart-queue",
     linkText: "View on GitHub",
-    contentBlocks: [
-      "SmartQueue is an intelligent queue management system that learns from listening behavior to create personalized Spotify experiences. The application dynamically reorders playlists based on real-time user feedback and contextual signals, creating a listening session that adapts to your mood and preferences.",
-      "At its core is a weighted recommendation algorithm with persistent state management. The system tracks user interactions - skips, likes, and listening patterns - to build a model of preferences that improves over time. This canonical state is maintained across sessions, allowing the algorithm to remember what works for each user.",
-      "Built with Next.js and React, the interface is designed for both functionality and personalization. The responsive UI provides intuitive queue control, discovery features, and library management with dropdown navigation. Advanced search functionality helps users find exactly what they're looking for in their extensive libraries.",
-      "The backend leverages Supabase for authentication, row-level security policies, and state persistence. This architecture ensures user data is secure while maintaining the performance needed for real-time queue updates. I use the application daily.",
-    ],
     images: [
       {
         src: "/assets/SmartQueue/Landing.png",
@@ -146,7 +135,7 @@ export const projects = {
       },
       {
         src: "/assets/SmartQueue/Default Player.png",
-        caption: "SmartQueue / player and listening queue",
+        caption: "The player and the upcoming tracks in my queue.",
       },
       {
         src: "/assets/SmartQueue/Library Dropdown.png",
@@ -160,7 +149,7 @@ export const projects = {
     extraImages: [
       {
         src: "/assets/SmartQueue/Default Player.png",
-        caption: "SmartQueue / player and listening queue",
+        caption: "The player and the upcoming tracks in my queue.",
       },
       { src: "/assets/SmartQueue/blood.png", caption: "Blood Theme" },
       {
