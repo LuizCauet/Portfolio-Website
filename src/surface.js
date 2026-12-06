@@ -64,14 +64,6 @@ export function createRenderer(canvas, bank, roll) {
       trace(row);
       ctx.stroke();
     }
-    // The ends vary linearly with the harmonic mix, so two lines close the sides.
-    ctx.beginPath();
-    for (const offset of [0, samples - 1]) {
-      ctx.moveTo(...p[offset]);
-      ctx.lineTo(...p[(rows - 1) * samples + offset]);
-    }
-    ctx.lineWidth = Math.max(0.85, w / 400) / scale;
-    ctx.stroke();
     // Show the entire selected cycle even where another row passes in front.
     ctx.beginPath();
     trace(selected);
