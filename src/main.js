@@ -299,3 +299,4 @@ dialog.onclick = (e) => {
 window.addEventListener("hashchange", route);
 render();
 route();
+import "./globe.js";

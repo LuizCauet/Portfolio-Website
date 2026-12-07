@@ -1106,3 +1106,19 @@ header.study-title {
 }
 .credentials .examples a:hover { text-decoration-thickness: 2px }
 .intro .eyebrow span { text-wrap: balance }
+#about > header {
+  display: block;
+  min-width: 0;
+}
+#globe {
+  display: block;
+  width: min(100%, 380px);
+  aspect-ratio: 1;
+  height: auto;
+  margin: 24px auto 0;
+  cursor: grab;
+  touch-action: pan-y;
+}
+#globe:active {
+  cursor: grabbing;
+}
