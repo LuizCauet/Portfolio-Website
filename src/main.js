@@ -147,7 +147,7 @@ function route() {
   } : null;
   document.title = project
     ? projects[id].title + " — Luiz Blum"
-    : "Luiz Blum — Software Engineer";
+    : "Luiz Blum — Software Engineering & Machine Learning";
   if (wasProject && !project && hash !== "#project/wavetable") {
     const target = document.getElementById(hash.slice(1));
     if (target) target.scrollIntoView();
@@ -236,7 +236,7 @@ function route() {
       : "") +
     '<div class="gallery">' +
     images.filter((image) => image !== lead).map((image) => figure(image)).join("") +
-    '</div></section><section class="case-chapter reach"><h2>Get in touch</h2><div><p>Interested in the implementation or hiring for your team? I’m available for full-time software engineering work starting in March 2027.</p><a class="inline" href="mailto:luiz@luizblum.com">luiz@luizblum.com ' + icon("mail") + '</a></div></section><section class="case-chapter"><h2>Other projects</h2><div class="other">' +
+    '</div></section><section class="case-chapter reach"><h2>Get in touch</h2><div><p>Interested in the implementation or hiring for your team? I’m available for full-time software engineering and applied machine learning roles starting in March 2027.</p><a class="inline" href="mailto:luiz@luizblum.com">luiz@luizblum.com ' + icon("mail") + '</a></div></section><section class="case-chapter"><h2>Other projects</h2><div class="other">' +
     order
       .filter((key) => key !== id)
       .map(key => card(key))

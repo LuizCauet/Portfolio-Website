@@ -5,9 +5,9 @@ export const icon = (name) =>
 export const order = [
   "slugcollective",
   "resonance",
+  "expression",
   "audition",
   "speko",
-  "expression",
   "smartqueue",
 ];
 const covers = {

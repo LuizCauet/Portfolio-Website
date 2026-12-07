@@ -44,7 +44,7 @@ export const projects = {
   resonance: {
     title: "Resonance",
     lead: "/assets/Resonance/Resonance_Chat.png",
-    summary: "Describe a sound and hear five matching synth presets. A pgvector search finds the candidates, and a FastAPI endpoint turns edits into playable audio.",
+    summary: "Describe a sound and hear five matching synth presets. CLAP embeddings match text to audio in pgvector. A FastAPI endpoint turns edits into playable audio.",
     subtitle: "A musician can ask for a warm bass sound, pick a preset and ask for a brighter attack. The preview API renders the edited preset as a WAV so they can hear the difference.",
     tag: "Next.js • FastAPI • pgvector • 2026",
     url: "https://github.com/andrewweckwerth/Resonance",
@@ -73,7 +73,7 @@ export const projects = {
   expression: {
     title: "Facial Expression Game Controller",
     lead: "/assets/Facial Expression/context-layer-long-comparison.png",
-    summary: "Facial expressions control a game of tic-tac-toe by webcam. Adding a fifth convolutional layer raised validation accuracy from 62.6% to 71.5%.",
+    summary: "A TensorFlow model reads facial expressions through a webcam to play tic-tac-toe. Adding a fifth convolutional layer raised validation accuracy from 62.6% to 71.5%.",
     subtitle: "Our webcam controller had to recognize three expressions with fewer than 150,000 model parameters. The final network fit the budget and beat the four-layer baseline by 8.9 percentage points on validation images.",
     tag: "Python • TensorFlow/Keras • OpenCV • GPU training • 2026",
     url: "https://github.com/LuizCauet/P6-CMPM146",

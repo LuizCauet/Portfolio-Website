@@ -1068,3 +1068,41 @@ header.study-title {
   .system-flow li:last-child::before { content: "•"; }
   .system-flow li:not(:last-child)::after { content: none; }
 }
+
+.credentials {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 36px 6%;
+  line-height: 1.5;
+}
+.credentials h2 {
+  margin-bottom: 24px;
+}
+.credentials dl, .credentials dd {
+  margin: 0;
+}
+.credentials dt {
+  font-weight: 600;
+}
+.credentials dd {
+  color: var(--muted);
+}
+.credentials dl div + div {
+  margin-top: 12px;
+}
+@media (max-width: 800px) {
+  .credentials {
+    grid-template-columns: 1fr;
+  }
+}
+.credentials .examples {
+  margin-top: 4px;
+  font-size: .94em;
+}
+.credentials .examples a {
+  color: #153cd5;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.credentials .examples a:hover { text-decoration-thickness: 2px }
+.intro .eyebrow span { text-wrap: balance }

@@ -4,10 +4,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Luiz Blum — Software Engineer</title>
+    <title>Luiz Blum — Software Engineering &amp; Machine Learning</title>
     <meta
       name="description"
-      content="Luiz Blum builds backend systems, music software and games. UC Santa Cruz Computer Engineering student seeking full-time software engineering roles starting March 2027."
+      content="Luiz Blum builds backend systems and trains machine learning models for audio and computer vision. Open to software engineering and applied ML roles starting March 2027."
     />
     <link rel="icon" href="/star.svg" />
     <link rel="stylesheet" href="/src/style.css" />
@@ -76,7 +76,7 @@
       <section class="hero">
         <div class="intro">
           <h1>Luiz Blum</h1>
-          <div class="eyebrow"><i></i>Software engineer</div>
+          <div class="eyebrow"><i></i><span>Software engineering &amp; machine learning</span></div>
           <div class="actions">
             <a class="primary" href="mailto:luiz@luizblum.com"
               >Get in touch <svg><use href="#out" /></svg
@@ -156,8 +156,9 @@
               <b>Project lead & software developer</b>
               <p>
                 Led a 13-person student team through the release of a Windows
-                demo. Built gameplay systems in Godot and collected 768 listener
-                votes to train a guitar solo ranking model.
+                demo. Built gameplay systems in Godot and trained a PyTorch model
+                on 768 listener comparisons. On 20 held-out guitar solos, its
+                rankings had a Spearman correlation of 0.81 with listener scores.
               </p>
             </div>
           </article>
@@ -220,12 +221,52 @@
           </article>
         </div>
       </section>
+      <div class="section credentials" id="skills">
+        <section>
+          <h2>Education</h2>
+          <strong>University of California, Santa Cruz</strong><br />
+          B.S. in Computer Engineering, Systems Programming<br />
+          Minor in Computer Science<br />
+          Expected March 2027
+        </section>
+        <section>
+          <h2>Technical skills</h2>
+          <dl>
+            <div>
+              <dt>Languages</dt>
+              <dd>Python, C, C++, TypeScript, JavaScript, SQL</dd>
+            </div>
+            <div>
+              <dt>Machine learning &amp; computer vision</dt>
+              <dd>PyTorch, TensorFlow, Keras, OpenCV, convolutional networks, model training and evaluation</dd>
+              <dd class="examples"><a href="#project/expression">Facial expression recognition</a> · <a href="#project/audition">Ranking guitar solos</a></dd>
+            </div>
+            <div>
+              <dt>Applied AI &amp; search</dt>
+              <dd>Audio and text embeddings, semantic search, retrieval-augmented generation (RAG), pgvector</dd>
+              <dd class="examples"><a href="#project/resonance">Synth preset search</a></dd>
+            </div>
+            <div>
+              <dt>Backend &amp; systems</dt>
+              <dd>FastAPI, Node.js, Express, REST APIs, PostgreSQL, SQLite, HTTP, POSIX sockets</dd>
+              <dd class="examples"><a href="#project/slugcollective">Retry-safe chat</a></dd>
+            </div>
+            <div>
+              <dt>Interfaces &amp; games</dt>
+              <dd>React, Next.js, Three.js, Godot</dd>
+            </div>
+            <div>
+              <dt>Infrastructure &amp; development tools</dt>
+              <dd>Linux, Docker, Git, GitHub Actions, Cloudflare Workers, Supabase</dd>
+            </div>
+          </dl>
+        </section>
+      </div>
       <section id="about" class="section info">
         <h2>About me</h2>
         <div>
           <p>
-            I’m a computer engineering senior at UC Santa Cruz, graduating in
-            March 2027. I spent most of my childhood in Brazil and have lived in
+            I spent most of my childhood in Brazil and have lived in
             the U.S. for almost 10 years. So far, I’ve lived in 6 cities across 3
             countries.
           </p>
