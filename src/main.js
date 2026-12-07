@@ -206,7 +206,7 @@ function route() {
   const lead = images.find((image) => image.src === p.lead);
   $("#study").innerHTML =
     `<div class="study-nav"><a class="inline" href="#projects">${icon("left")} All projects</a>
-      <a class="inline" href="mailto:luizcauetcastilla@gmail.com">Email Luiz Blum ${icon("mail")}</a></div>
+      <a class="inline" href="mailto:luiz@luizblum.com">Email Luiz Blum ${icon("mail")}</a></div>
   <header class="study-title"><div><div class="eyebrow">${p.tag}</div><h1 tabindex="-1">${p.title}</h1><p>${p.subtitle}</p>
   <div class="links">` +
     links
@@ -236,7 +236,7 @@ function route() {
       : "") +
     '<div class="gallery">' +
     images.filter((image) => image !== lead).map((image) => figure(image)).join("") +
-    '</div></section><section class="case-chapter reach"><h2>Get in touch</h2><div><p>Interested in the implementation or hiring for your team? I’m available for full-time software engineering work starting in March 2027.</p><a class="inline" href="mailto:luizcauetcastilla@gmail.com">luizcauetcastilla@gmail.com ' + icon("mail") + '</a></div></section><section class="case-chapter"><h2>Other projects</h2><div class="other">' +
+    '</div></section><section class="case-chapter reach"><h2>Get in touch</h2><div><p>Interested in the implementation or hiring for your team? I’m available for full-time software engineering work starting in March 2027.</p><a class="inline" href="mailto:luiz@luizblum.com">luiz@luizblum.com ' + icon("mail") + '</a></div></section><section class="case-chapter"><h2>Other projects</h2><div class="other">' +
     order
       .filter((key) => key !== id)
       .map(key => card(key))

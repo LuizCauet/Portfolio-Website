@@ -184,7 +184,7 @@ export default class Standard extends Phaser.Scene {
     const footerLine = this.add.rectangle(width / 2, height - 120, width * 0.7, 2, 0x7a2abf, 1).setAlpha(0);
 
     const contact = this.add
-      .text(width / 2, height - 95, "luizcauetcastilla@gmail.com • github.com/LuizCauet • linkedin.com/in/luizcauet", {
+      .text(width / 2, height - 95, "luiz@luizblum.com • github.com/LuizCauet • linkedin.com/in/luizcauet", {
         fontSize: "16px",
         color: "#ffffff",
         fontFamily: "Inter, Segoe UI, Arial, sans-serif",
