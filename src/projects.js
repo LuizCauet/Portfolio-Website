@@ -2,7 +2,7 @@ export const projects = {
   speko: {
     title: "Speko Race",
     lead: "/assets/Speko/finish.webp",
-    summary: "Record a sentence and watch speech recognition models race as marbles in Three.js. The podium shows how each model heard you.",
+    summary: "An interactive visualization that compares how different speech-to-text models transcribe the same recording.",
     subtitle: "Your voice decides which marble wins. Speko picks a transcription model for the recording, and a simulated race shows that choice alongside competing transcripts.",
     tag: "React • Three.js • Node.js • Express • 2026",
     url: "https://speko-race.vercel.app/",
@@ -22,7 +22,7 @@ export const projects = {
   },
   slugcollective: {
     title: "Slug Collective",
-    summary: "A Cloudflare Workers app matches musicians by shared taste. Its chat handles retries even when four copies of the same message arrive at once.",
+    summary: "A web app that uses listening date to match musicians by shared taste, built for UC Santa Cruz’s official music production club and powered by Cloudflare Workers.",
     subtitle: "What happens if a chat message reaches the server but the sender never gets a reply? In this app for matching musicians, a SQLite constraint lets the sender retry without filling someone’s inbox with duplicates.",
     tag: "Cloudflare Workers • SQLite • 2026",
     url: "https://github.com/LuizCauet/slug-collective",
@@ -44,7 +44,7 @@ export const projects = {
   resonance: {
     title: "Resonance",
     lead: "/assets/Resonance/Resonance_Chat.png",
-    summary: "Describe a sound and hear five matching synth presets. CLAP embeddings match text to audio in pgvector. A FastAPI endpoint turns edits into playable audio.",
+    summary: "RAG tool for finding synth presets with natural language descriptions. Search uses audio-text embeddings and pgvector, and LLM calls allow for fine-tuning presets without years of sound design experience.",
     subtitle: "A musician can ask for a warm bass sound, pick a preset and ask for a brighter attack. The preview API renders the edited preset as a WAV so they can hear the difference.",
     tag: "Next.js • FastAPI • pgvector • 2026",
     url: "https://github.com/andrewweckwerth/Resonance",
@@ -95,7 +95,7 @@ export const projects = {
   audition: {
     title: "The Audition",
     lead: "/assets/The Audition/Stage.png",
-    summary: "As project lead, I helped a 13-person team ship a musical horror demo in Godot. A separate PyTorch model learned to rank guitar solos from 768 listener comparisons.",
+    summary: "Led a 13-person team in developing a 3D psychological horror game. Built a PyTorch model from scratch to rank guitar performances based on world lore elements.",
     subtitle: "Our 13-person student team shipped a Windows horror demo about a guitar competition. The game raised a question worth testing on its own. Could a model learn which solos listeners would pick?",
     tag: "Godot • PyTorch • 2025–present",
     url: "https://bhranthrok.itch.io/the-audition-v0",
@@ -123,7 +123,7 @@ export const projects = {
   smartqueue: {
     title: "SmartQueue",
     lead: "/assets/SmartQueue/Default Player.png",
-    summary: "This Spotify queue remembers what you skip. Likes and listening history in PostgreSQL help decide what plays next.",
+    summary: "A Spotify queue that reshuffles upcoming tracks based on your likes and skips.",
     subtitle: "Skipping the same song over and over got old. SmartQueue uses that feedback to reorder upcoming tracks and remembers it the next time you open the player.",
     tag: "Next.js • React • Supabase • Spotify SDK • 2025",
     url: "https://github.com/LuizCauet/smart-queue",
