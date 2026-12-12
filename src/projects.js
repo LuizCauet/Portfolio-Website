@@ -22,7 +22,7 @@ export const projects = {
   },
   slugcollective: {
     title: "Slug Collective",
-    summary: "A web app that uses listening date to match musicians by shared taste, built for UC Santa Cruz’s official music production club and powered by Cloudflare Workers.",
+    summary: "A web app that uses listening data to match musicians by shared taste, built for UC Santa Cruz’s official music production club and powered by Cloudflare Workers.",
     subtitle: "What happens if a chat message reaches the server but the sender never gets a reply? In this app for matching musicians, a SQLite constraint lets the sender retry without filling someone’s inbox with duplicates.",
     tag: "Cloudflare Workers • SQLite • 2026",
     url: "https://github.com/LuizCauet/slug-collective",
