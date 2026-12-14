@@ -6,6 +6,11 @@ const engineeringStudies = {
       "I built the recording and upload controls, connected the app to Speko through Express and animated the race in React Three Fiber.",
     architecture:
       "The browser converts the clip to a 16 kHz mono WAV file. Express sends it to Speko and passes the transcript and model name back to the browser.",
+    features: [
+      "The browser accepts microphone recordings and uploaded audio files.",
+      "A 3D marble race reveals which transcription model Speko selected for the clip.",
+      "A side-by-side view highlights how different models transcribed the same recording.",
+    ],
     flow: ["Record or upload", "Transcribe", "Show the winner", "Compare transcripts"],
     decisions: [
       [
@@ -53,6 +58,10 @@ const engineeringStudies = {
       "How do you play tic-tac-toe with just your face? Our controller had to tell a smile, a neutral expression and a look of surprise apart using a model with fewer than 150,000 parameters.",
     scope:
       "Ananya Jakilati and I built the original controller for Game AI at UC Santa Cruz. I later redesigned the network, ran controlled experiments and fixed how the game maps predictions to moves.",
+    features: [
+      "Three expressions map to the three positions along each axis of the board. Neutral selects 0, a smile selects 1 and surprise selects 2.",
+      "The controller checks confidence across five frames before letting the player confirm a selection with Enter.",
+    ],
     flow: [
       "Webcam frame",
       "Face detection & crop",
@@ -88,6 +97,12 @@ const engineeringStudies = {
       "Musicians describe sounds by character, but synthesizer preset libraries are organized by instrument categories and names like “Banana Wob.” Those labels rarely tell you whether a bass sounds warm and rounded or has a sharp, buzzy attack.",
     scope:
       "I co-designed the retrieval-augmented generation pipeline. A teammate built the initial retrieval service. From there, I <a href='https://github.com/andrewweckwerth/Resonance/commit/7d3e2218643b98ad07ae96076f7cc3f922b64f2a'>connected the Next.js client to search</a> and <a href='https://github.com/andrewweckwerth/Resonance/commit/9af9adb88251ac3942925e0ba5e977f3ec203d0d'>built the FastAPI edit and preview endpoint</a>.",
+    features: [
+      "Natural-language search matches a description against the sound of each preset.",
+      "Audio previews let musicians compare the five closest matches before choosing a preset.",
+      "Follow-up prompts adjust the selected preset’s synth parameters without starting a new search.",
+      "The preview API validates the LLM’s suggested edits to catch invented synth parameters. It returns the validated changes and renders the edited sound as a WAV file.",
+    ],
     flow: [
       "Natural-language prompt",
       "CLAP embedding",
@@ -120,6 +135,12 @@ const engineeringStudies = {
       "A playlist can fit your taste without fitting your mood. On Spotify, skipping a song gets you past that one track, but you can end up skipping half the playlist. I wanted to stay in the playlist I picked and have the rest of it adapt as I listened.",
     scope:
       "I designed and built SmartQueue on my own. I created the interface, integrated Spotify sign-in and playback, set up the database and wrote the adaptive queue algorithm.",
+    features: [
+      "Spotify sign-in connects the player to the listener’s library and playlists.",
+      "The Spotify Web Playback SDK streams tracks directly in the browser.",
+      "The queue algorithm weighs likes and skips separately to reorder the remaining tracks in the current playlist.",
+      "Six built-in themes customize the player and queue.",
+    ],
     flow: ["Play a track", "Like or skip", "Update preferences", "Reorder upcoming songs"],
     architecture:
       "The Next.js interface handles library browsing, search and queue controls. The Spotify Web Playback SDK plays music in the browser. Supabase stores each listener’s preferences in PostgreSQL.",
@@ -141,6 +162,12 @@ const engineeringStudies = {
       "Our fictional investors would take a catchy hook over a flashy guitar solo. We wanted the player’s rival to improvise the kind of music they thought would sell. How could we teach a computer to share their taste?",
     scope:
       "I led the 13-person team behind The Audition and programmed gameplay for the Windows demo. While developing the game in one class, I pitched the Hendrix Engine as our Game AI final project. I led the four-person engine team and co-designed the entire pipeline with Vivian Kim, William Liu and Elijah Martiniano. I also trained the PyTorch network that scores each solo.",
+    features: [
+      "The Hendrix Engine generates a new guitar solo for the opponent during each duel.",
+      "The opponent plays in the same key and scale as the player and follows the game’s note transition rules.",
+      "A PyTorch neural network scores each candidate solo against the fictional investors’ musical preferences.",
+      "A genetic algorithm combines high-scoring riffs and varies their pitches to create new solos that fit a 32-beat turn.",
+    ],
     flow: ["Generate solos", "Compare pairs", "Calculate Elo ratings", "Train the network", "Evolve new solos"],
     architecture:
       "We used a language model to generate 100 guitar solos in the form of sequences of notes and rests, each with a specified duration. The four of us listened to pairs of solos and voted as the investors. Each vote updated the two solos’ Elo ratings. We used a convolutional neural network to predict those ratings from note pitches and durations. The network serves as the genetic algorithm’s fitness function. It scores each solo so the algorithm can select the top half as parents for the next generation.",
