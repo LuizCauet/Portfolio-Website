@@ -949,14 +949,11 @@ header.study-title {
   background: var(--blue);
   color: white;
 }
-.study figure img,
-.retry svg {
+.study figure img {
   display: block;
   width: 100%;
   height: auto;
   border-radius: 12px;
-}
-.study figure img {
   border: 1px solid var(--line);
 }
 .study figcaption {
@@ -965,26 +962,15 @@ header.study-title {
   line-height: 1.5;
   margin-top: 10px;
 }
-.retry svg {
-  background: #d6c9ff;
+.features {
+  margin: 0;
+  padding-left: 1.2em;
 }
-.retry .traces {
-  stroke: #3420c7;
-  stroke-width: 3;
-  fill: #3420c7;
+.features li + li {
+  margin-top: 10px;
 }
-.traces path {
-  fill: none;
-}
-.retry text {
-  stroke: none;
-  fill: var(--ink);
-  font: bold 22px Arial, sans-serif;
-  letter-spacing: -.03em;
-}
-.retry .key {
-  font: 17px Consolas, monospace;
-  letter-spacing: 0;
+.features li::marker {
+  color: var(--blue);
 }
 .case-chapter {
   border-top: 1px solid var(--line);
@@ -1002,7 +988,7 @@ header.study-title {
   max-width: 70ch;
   min-width: 0;
 }
-.split p, .reach p {
+.split p, .features, .reach p {
   font-size: 17px;
   line-height: 1.65;
   color: #393b40;
@@ -1061,7 +1047,7 @@ header.study-title {
   .study .links { margin-top: 10px; }
   .other .card + .card { margin: 0; }
   .study-nav .inline { font-size: 13px; gap: 5px; }
-  .split p, .reach p { font-size: 16px; }
+  .split p, .features, .reach p { font-size: 16px; }
   .system-flow { display: grid; gap: 0; margin-bottom: 16px; }
   .system-flow li { position: relative; padding: 3px 0 3px 24px; }
   .system-flow li::before { content: "↓"; position: absolute; left: 0; color: var(--blue); }

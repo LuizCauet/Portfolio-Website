@@ -6,12 +6,8 @@ import signalSource from "./signal.js?raw";
 import { projects } from "./projects.js";
 const $ = (s) => document.querySelector(s);
 const extra = {
-  slugcollective: [
-    [
-      "Read the retry test",
-      "https://github.com/LuizCauet/slug-collective/blob/a43db7545d0919c2ca794107fd43dd5bacd00720/tests/backend.test.js#L114-L123",
-    ],
-  ],
+  audition: [["Watch Hendrix Engine demo", "https://youtu.be/Rl3XyJPOzEw"]],
+  slugcollective: [["Open club beta (sign-in required)", "https://beta.slugcollective.workers.dev/"]],
   resonance: [["Watch demo", "https://youtu.be/h_kILWrje5k"]],
   speko: [
     [
@@ -206,8 +202,8 @@ function route() {
   const lead = images.find((image) => image.src === p.lead);
   $("#study").innerHTML =
     `<div class="study-nav"><a class="inline" href="#projects">${icon("left")} All projects</a>
-      <a class="inline" href="mailto:luiz@luizblum.com">Email Luiz Blum ${icon("mail")}</a></div>
-  <header class="study-title"><div><div class="eyebrow">${p.tag}</div><h1 tabindex="-1">${p.title}</h1><p>${p.subtitle}</p>
+      <a class="inline" href="mailto:luiz@luizblum.com">Email Me ${icon("mail")}</a></div>
+  <header class="study-title"><div><div class="eyebrow">${p.tag}</div><h1 tabindex="-1">${p.title}</h1><p>${p.subtitle ?? p.summary}</p>
   <div class="links">` +
     links
       .map(
@@ -221,16 +217,13 @@ function route() {
           "</a>",
       )
       .join("") +
-    `</div></div>${id === "slugcollective" ? retryDiagram() : figure(lead, true)}</header>` +
+    `</div></div>${figure(lead, true)}</header>` +
     renderEngineeringStudy(id) +
     '<section class="case-chapter"><h2>' +
     (id === "expression"
       ? "Experiment evidence"
       : "Interface and implementation") +
     "</h2>" +
-    (id === "slugcollective"
-      ? '<p class="related"><a class="inline" href="https://beta.slugcollective.workers.dev/">Open the club beta (sign-in required) ↗</a></p>'
-      : "") +
     (id === "resonance"
       ? '<p class="related">Curious about synthesis? <a class="inline" href="#project/wavetable">See how the homepage wavetable makes sound</a></p>'
       : "") +
@@ -250,20 +243,6 @@ function figure(image, eager = false) {
   return `<figure><a href="${image.src}" target="_blank" rel="noopener" aria-label="Open full image in a new tab. ${image.caption}">
     <img loading="${eager ? "eager" : "lazy"}" src="${image.src}" alt=""></a>
     <figcaption>${image.caption}</figcaption></figure>`;
-}
-
-function retryDiagram() {
-  return `<figure class="retry">
-    <svg viewBox="0 0 500 286" role="img" aria-label="Four concurrent sends with the same sender and client message ID converge on one stored SQLite row.">
-      <g class="traces">
-        ${[75,121,167,213].map(y => `<path d="M76 ${y} H140 C232 ${y} 230 144 330 144 H420"/><circle cx="76" cy="${y}" r="8"/>`).join("")}
-        <circle cx="420" cy="144" r="12"/>
-      </g>
-      <text x="42" y="40">4 sends</text><text x="458" y="40" text-anchor="end">1 stored message</text>
-      <text class="key" x="250" y="260" text-anchor="middle">UNIQUE (sender_id, client_id)</text>
-    </svg>
-    <figcaption>All four requests returned the same message ID in the D1 integration test.</figcaption>
-  </figure>`;
 }
 
 function openDetail() {

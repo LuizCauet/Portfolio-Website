@@ -1,12 +1,11 @@
 export const projects = {
   speko: {
-    title: "Speko Race",
+    title: "Speko Arena",
     lead: "/assets/Speko/finish.webp",
     summary: "An interactive visualization that compares how different speech-to-text models transcribe the same recording.",
-    subtitle: "Your voice decides which marble wins. Speko picks a transcription model for the recording, and a simulated race shows that choice alongside competing transcripts.",
     tag: "React • Three.js • Node.js • Express • 2026",
     url: "https://speko-race.vercel.app/",
-    linkText: "Try Speko Race",
+    linkText: "Try Speko Arena",
     images: [
       {
         src: "/assets/Speko/grid.webp",
@@ -21,9 +20,10 @@ export const projects = {
     ],
   },
   slugcollective: {
-    title: "Slug Collective",
+    title: "Slug Collective App",
+    lead: "/assets/Slug Collective/people.png",
     summary: "A web app that uses listening data to match musicians by shared taste, built for UC Santa Cruz’s official music production club and powered by Cloudflare Workers.",
-    subtitle: "What happens if a chat message reaches the server but the sender never gets a reply? In this app for matching musicians, a SQLite constraint lets the sender retry without filling someone’s inbox with duplicates.",
+    subtitle: "A web app that helps members of UC Santa Cruz’s music production club find collaborators through shared favorite artists.",
     tag: "Cloudflare Workers • SQLite • 2026",
     url: "https://github.com/LuizCauet/slug-collective",
     linkText: "View on GitHub",
@@ -31,7 +31,7 @@ export const projects = {
       {
         src: "/assets/Slug Collective/people.png",
         caption:
-          "Members can find collaborators through shared artists. Both screenshots use fictional profiles.",
+          "People tab showing the artists you share with each member.",
       },
       {
         src: "/assets/Slug Collective/groups.png",
@@ -45,7 +45,7 @@ export const projects = {
     title: "Resonance",
     lead: "/assets/Resonance/Resonance_Chat.png",
     summary: "RAG tool for finding synth presets with natural language descriptions. Search uses audio-text embeddings and pgvector, and LLM calls allow for fine-tuning presets without years of sound design experience.",
-    subtitle: "A musician can ask for a warm bass sound, pick a preset and ask for a brighter attack. The preview API renders the edited preset as a WAV so they can hear the difference.",
+    subtitle: "Resonance is a retrieval-augmented generation (RAG) tool for finding and editing synth presets in plain English. Audio and text embeddings power the search in pgvector. Once you find a close match, you can ask a language model to fine-tune the preset and hear the edit right away.",
     tag: "Next.js • FastAPI • pgvector • 2026",
     url: "https://github.com/andrewweckwerth/Resonance",
     linkText: "View on GitHub",
@@ -73,9 +73,8 @@ export const projects = {
   expression: {
     title: "Facial Expression Game Controller",
     lead: "/assets/Facial Expression/context-layer-long-comparison.png",
-    summary: "A TensorFlow model reads facial expressions through a webcam to play tic-tac-toe. Adding a fifth convolutional layer raised validation accuracy from 62.6% to 71.5%.",
-    subtitle: "Our webcam controller had to recognize three expressions with fewer than 150,000 model parameters. The final network fit the budget and beat the four-layer baseline by 8.9 percentage points on validation images.",
-    tag: "Python • TensorFlow/Keras • OpenCV • GPU training • 2026",
+    summary: "A TensorFlow model reads facial expressions through a webcam to play tic-tac-toe. Architectural changes raised validation accuracy from 62.6% to 71.5%.",
+    tag: "Python • TensorFlow/Keras • OpenCV • 2026",
     url: "https://github.com/LuizCauet/P6-CMPM146",
     linkText: "View on GitHub",
     images: [
@@ -95,8 +94,8 @@ export const projects = {
   audition: {
     title: "The Audition",
     lead: "/assets/The Audition/Stage.png",
-    summary: "Led a 13-person team in developing a 3D psychological horror game. Built a PyTorch model from scratch to rank guitar performances based on world lore elements.",
-    subtitle: "Our 13-person student team shipped a Windows horror demo about a guitar competition. The game raised a question worth testing on its own. Could a model learn which solos listeners would pick?",
+    summary: "I led a 13-person team building a psychological horror game and trained the neural network that scores guitar solos for its genetic algorithm.",
+    subtitle: "In The Audition, you face a rival guitarist in a solo duel. Our Hendrix Engine uses a genetic algorithm and a neural network to write your opponent’s solos on the fly, chasing the fictional investors’ idea of a hit that will top the charts.",
     tag: "Godot • PyTorch • 2025–present",
     url: "https://bhranthrok.itch.io/the-audition-v0",
     linkText: "View on itch.io",
@@ -123,8 +122,8 @@ export const projects = {
   smartqueue: {
     title: "SmartQueue",
     lead: "/assets/SmartQueue/Default Player.png",
-    summary: "A Spotify queue that reshuffles upcoming tracks based on your likes and skips.",
-    subtitle: "Skipping the same song over and over got old. SmartQueue uses that feedback to reorder upcoming tracks and remembers it the next time you open the player.",
+    summary: "A browser-based Spotify player with a queue that adapts to your likes and skips.",
+    subtitle: "SmartQueue is a full Spotify interface in the browser with a queue that dynamically reorders upcoming tracks as you like or skip songs.",
     tag: "Next.js • React • Supabase • Spotify SDK • 2025",
     url: "https://github.com/LuizCauet/smart-queue",
     linkText: "View on GitHub",
