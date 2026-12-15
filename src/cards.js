@@ -6,6 +6,7 @@ export const order = [
   "slugcollective",
   "resonance",
   "expression",
+  "sluggy",
   "audition",
   "speko",
   "smartqueue",

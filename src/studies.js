@@ -157,6 +157,43 @@ const engineeringStudies = {
     results:
       "A like or skip changes the order of the remaining songs while keeping the selection inside the listener’s chosen playlist.",
   },
+  sluggy: {
+    problem:
+      "Build a robot that starts facing any direction, finds a stationary opponent, hits it twice with ping-pong balls and scores through the marked opening on two different towers, all in one 120-second round with no intervention and no reloading. We had five weeks, a team of three and a $150 parts budget.",
+    scope:
+      "I was software lead. I developed the original robot concept in my midterm and revised it with the team, drew the system block diagram, assigned the controller ports, soldered the connector cables and 9.9 V rail, and wired the robot. I led firmware development, wrote the hardware interfaces and implemented the hierarchical controller. I also built Sluggy State Lab, a browser simulator for testing detector layouts and navigation logic before committing to hardware. Tanvi Singh led electrical work (power regulation, bumper circuits, beacon detector) and Ahson Momin led mechanical design and fabrication.",
+    features: [
+      "Beacon search: the robot rotates until its 2 kHz infrared detector finds the opponent, then fires the flywheel launcher.",
+      "Perimeter following: four floor tape detectors keep the front-left detector on the boundary tape, with rear detectors correcting drift and both front detectors together signaling a corner.",
+      "Tower scoring: a fifth detector watches for the white banner under the correct opening and triggers the shot, then a clearing state avoids re-detecting the same banner.",
+      "Collision recovery: wooden bumper bars on switches detect contact across the robot's width and run a fixed maneuver to break contact and reacquire the line.",
+      "Sluggy State Lab: a browser simulator that replays seeded starts, highlights the active state and lets us move detectors on a drawing of the robot instead of drilling new holes.",
+    ],
+    flow: ["Find opponent beacon", "Shoot opponent", "Acquire perimeter tape", "Follow tape to towers", "Score on banner"],
+    architecture:
+      "The firmware is C on a UNO32, built in MPLAB X on the course Events and Services framework. Hardware modules expose simple interfaces, so navigation code refers to a detector by its position rather than its input port, and each module has its own test entry point. Event checkers pack the five tape detector readings into a bitmask, so the controller sees the full sensor state even when the highest-priority event does not change. A hierarchical state machine routes events between opponent shooting, tape alignment and roaming, and collision recovery, which keeps interruptions like a bump from being handled separately in every navigation state.",
+    decisions: [
+      [
+        "Follow the tape instead of mapping the field",
+        "The black tape marking the field perimeter already leads past every tower. Following it turned tower-finding into line-following and removed any need to estimate position on the field. The cost: navigation quality now depends entirely on staying on the line, in one direction, with a consistent orientation to the towers.",
+      ],
+      [
+        "Simulate detector layouts before drilling",
+        "Moving a tape detector on the robot meant new holes, rewiring and retuning. State Lab models the field, the detector positions and the state machine at 240 steps per second, so we could try layouts and transition rules in the browser and replay the exact seeded start that failed. Batch runs over thousands of simulated starts, including 1,006 seeded cases and 144 targeted starts on the center cross, made the line following far more robust before we tested on the field.",
+      ],
+      [
+        "Pack detector readings into a bitmask",
+        "Several detectors can change between checker calls, and a rear detector can change while the front-left stays on tape. Reporting only the highest-priority event would miss that. The checker posts the complete five-bit mask with every event, and the controller keeps the most recent mask so a timer expiration can act on current readings even if nothing changed during the settling interval.",
+      ],
+      [
+        "Tune for the robot we actually had",
+        "Simulation assumed ideal detectors and constant drive speeds. On the field, detector delay and motor reversal meant right turns after left turns fell short of 90 degrees. Lengthening those turns by 25% gave consistent alignment. The gap between the model and the robot is why field testing stayed in the loop after thousands of successful simulated runs.",
+      ],
+    ],
+    results:
+      "We passed the minimum specification checkoff on December 7, 2026, meeting the two-of-three-runs criterion. In one 77-second run the robot hit the opponent twice in four shots, scored on both towers, bumped into the opponent on the way to the second tower, recovered, reacquired the perimeter and finished with 43 seconds to spare. Total spend was $83.25 of the $150 budget. Known weaknesses: sensitivity to side contact and inconsistent ball release, where flywheel vibration occasionally let extra balls past the solenoid gate.",
+    next: "I would split collision recovery into states that return control to the event service between movements, record repeated contacts to test whether a different escape path helps, and verify each component through the controller as soon as it arrives. The beacon detector's oscillation fault cost us about five days because it surfaced during integration instead of at receipt.",
+  },
   audition: {
     problem:
       "Our fictional investors would take a catchy hook over a flashy guitar solo. We wanted the player’s rival to improvise the kind of music they thought would sell. How could we teach a computer to share their taste?",

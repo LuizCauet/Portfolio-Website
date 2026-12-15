@@ -91,6 +91,34 @@ export const projects = {
     ],
     extraImages: [],
   },
+  sluggy: {
+    title: "Sluggy Potter",
+    lead: "/assets/Sluggy Potter/robot.jpg",
+    summary: "An autonomous robot that finds an opponent and scores on two towers in under two minutes. I led the firmware and built a browser simulator to test navigation before drilling holes.",
+    subtitle: "Sluggy Potter is our ECE 118 mechatronics robot. Starting from a random heading, it locates a stationary opponent by its infrared beacon, follows the tape perimeter to two towers and puts a ball through the marked opening on each one, all inside a 120-second round.",
+    tag: "Embedded C • UNO32 • Hierarchical State Machines • 2026",
+    url: "/assets/Sluggy Potter/Sluggy-Potter-Final-Report.pdf",
+    linkText: "Read the final report (PDF)",
+    images: [
+      {
+        src: "/assets/Sluggy Potter/robot.jpg",
+        caption: "The assembled robot on checkoff day, December 7.",
+      },
+      {
+        src: "/assets/Sluggy Potter/robot-side.jpg",
+        caption: "The opposite side: gravity-fed ball track, flywheel launcher and banner detector.",
+      },
+      {
+        src: "/assets/Sluggy Potter/state-lab.png",
+        caption: "Sluggy State Lab: the field view traces the robot's path while the graph highlights the active state.",
+      },
+      {
+        src: "/assets/Sluggy Potter/layout-editor.png",
+        caption: "State Lab robot layout editor: detector positions can be moved on the drawing and retested immediately.",
+      },
+    ],
+    extraImages: [],
+  },
   audition: {
     title: "The Audition",
     lead: "/assets/The Audition/Stage.png",

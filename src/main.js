@@ -6,6 +6,10 @@ import signalSource from "./signal.js?raw";
 import { projects } from "./projects.js";
 const $ = (s) => document.querySelector(s);
 const extra = {
+  sluggy: [
+    ["Watch the 77-second checkoff run", "https://www.youtube.com/shorts/vq9xmga-Kcc"],
+    ["Open Sluggy State Lab", "https://sluggy-state-lab.vercel.app/"],
+  ],
   audition: [["Watch Hendrix Engine demo", "https://youtu.be/Rl3XyJPOzEw"]],
   slugcollective: [["Open club beta (sign-in required)", "https://beta.slugcollective.workers.dev/"]],
   resonance: [["Watch demo", "https://youtu.be/h_kILWrje5k"]],
@@ -63,7 +67,7 @@ function render() {
   $("#all").setAttribute("aria-expanded", String(expanded));
   $("#all").innerHTML = expanded
     ? "Show selected " + icon("left")
-    : "All projects (6) " + icon("right");
+    : "All projects (7) " + icon("right");
   for (const item of [...$("#cards").children].slice(3)) item.hidden = !expanded;
   markWave();
 }
