@@ -7,8 +7,8 @@ export const order = [
   "resonance",
   "sluggy",
   "expression",
-  "smartqueue",
   "audition",
+  "smartqueue",
   "speko",
 ];
 const covers = {
