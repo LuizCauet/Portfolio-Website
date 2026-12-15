@@ -94,27 +94,31 @@ export const projects = {
   sluggy: {
     title: "Sluggy Potter",
     lead: "/assets/Sluggy Potter/robot.jpg",
-    summary: "An autonomous robot that finds an opponent and scores on two towers in under two minutes. I led the firmware and built a browser simulator to test navigation before drilling holes.",
-    subtitle: "Sluggy Potter is our ECE 118 mechatronics robot. Starting from a random heading, it locates a stationary opponent by its infrared beacon, follows the tape perimeter to two towers and puts a ball through the marked opening on each one, all inside a 120-second round.",
+    summary: "A fully autonomous robot for Introduction to Mechatronics at UCSC and a custom browser simulator to test navigation.",
+    subtitle: "A fully autonomous robot for the Sluggy Potter challenge in UCSC’s Introduction to Mechatronics course, plus a custom browser simulator for testing sensor layouts and navigation logic.",
+    layoutImage: {
+      src: "/assets/Sluggy Potter/sensor-layout.jpg",
+      caption: "Figure 22. The four white circles mark the floor tape sensors. The pink circle marks the side sensor that detects tower banners.",
+    },
+    simulatorImage: {
+      src: "/assets/Sluggy Potter/state-lab.png",
+      caption: "State Lab traces the robot’s path and highlights the active state. Pausing a run reveals the sensor readings and motor command at that step.",
+    },
     tag: "Embedded C • UNO32 • Hierarchical State Machines • 2026",
     url: "/assets/Sluggy Potter/Sluggy-Potter-Final-Report.pdf",
     linkText: "Read the final report (PDF)",
     images: [
       {
         src: "/assets/Sluggy Potter/robot.jpg",
-        caption: "The assembled robot on checkoff day, December 7.",
+        caption: "Our finished robot on the day of the challenge.",
       },
       {
         src: "/assets/Sluggy Potter/robot-side.jpg",
-        caption: "The opposite side: gravity-fed ball track, flywheel launcher and banner detector.",
-      },
-      {
-        src: "/assets/Sluggy Potter/state-lab.png",
-        caption: "Sluggy State Lab: the field view traces the robot's path while the graph highlights the active state.",
+        caption: "The side view shows the gravity-fed ball track and the sensor that detects tower banners.",
       },
       {
         src: "/assets/Sluggy Potter/layout-editor.png",
-        caption: "State Lab robot layout editor: detector positions can be moved on the drawing and retested immediately.",
+        caption: "The layout editor lets me move sensors relative to the drive axle and test how far they travel during a turn.",
       },
     ],
     extraImages: [],

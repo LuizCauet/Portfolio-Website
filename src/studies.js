@@ -159,40 +159,40 @@ const engineeringStudies = {
   },
   sluggy: {
     problem:
-      "Build a robot that starts facing any direction, finds a stationary opponent, hits it twice with ping-pong balls and scores through the marked opening on two different towers, all in one 120-second round with no intervention and no reloading. We had five weeks, a team of three and a $150 parts budget.",
+      "Our team of three had five weeks to build a robot that could start facing any direction, hit a stationary opponent twice with ping-pong balls and score through the marked openings on two different towers, all under two minutes.",
     scope:
-      "I was software lead. I developed the original robot concept in my midterm and revised it with the team, drew the system block diagram, assigned the controller ports, soldered the connector cables and 9.9 V rail, and wired the robot. I led firmware development, wrote the hardware interfaces and implemented the hierarchical controller. I also built Sluggy State Lab, a browser simulator for testing detector layouts and navigation logic before committing to hardware. Tanvi Singh led electrical work (power regulation, bumper circuits, beacon detector) and Ahson Momin led mechanical design and fabrication.",
+      "As software lead, I wrote the robot’s firmware in C and built a custom simulator to test our navigation logic and sensor layouts. I also designed the robot, chose the components and mapped out how the sensors, motors and power supply would connect to the controller. I soldered several circuits and wired the system together.",
     features: [
-      "Beacon search: the robot rotates until its 2 kHz infrared detector finds the opponent, then fires the flywheel launcher.",
-      "Perimeter following: four floor tape detectors keep the front-left detector on the boundary tape, with rear detectors correcting drift and both front detectors together signaling a corner.",
-      "Tower scoring: a fifth detector watches for the white banner under the correct opening and triggers the shot, then a clearing state avoids re-detecting the same banner.",
-      "Collision recovery: wooden bumper bars on switches detect contact across the robot's width and run a fixed maneuver to break contact and reacquire the line.",
-      "Sluggy State Lab: a browser simulator that replays seeded starts, highlights the active state and lets us move detectors on a drawing of the robot instead of drilling new holes.",
-    ],
-    flow: ["Find opponent beacon", "Shoot opponent", "Acquire perimeter tape", "Follow tape to towers", "Score on banner"],
-    architecture:
-      "The firmware is C on a UNO32, built in MPLAB X on the course Events and Services framework. Hardware modules expose simple interfaces, so navigation code refers to a detector by its position rather than its input port, and each module has its own test entry point. Event checkers pack the five tape detector readings into a bitmask, so the controller sees the full sensor state even when the highest-priority event does not change. A hierarchical state machine routes events between opponent shooting, tape alignment and roaming, and collision recovery, which keeps interruptions like a bump from being handled separately in every navigation state.",
-    decisions: [
-      [
-        "Follow the tape instead of mapping the field",
-        "The black tape marking the field perimeter already leads past every tower. Following it turned tower-finding into line-following and removed any need to estimate position on the field. The cost: navigation quality now depends entirely on staying on the line, in one direction, with a consistent orientation to the towers.",
-      ],
-      [
-        "Simulate detector layouts before drilling",
-        "Moving a tape detector on the robot meant new holes, rewiring and retuning. State Lab models the field, the detector positions and the state machine at 240 steps per second, so we could try layouts and transition rules in the browser and replay the exact seeded start that failed. Batch runs over thousands of simulated starts, including 1,006 seeded cases and 144 targeted starts on the center cross, made the line following far more robust before we tested on the field.",
-      ],
-      [
-        "Pack detector readings into a bitmask",
-        "Several detectors can change between checker calls, and a rear detector can change while the front-left stays on tape. Reporting only the highest-priority event would miss that. The checker posts the complete five-bit mask with every event, and the controller keeps the most recent mask so a timer expiration can act on current readings even if nothing changed during the settling interval.",
-      ],
-      [
-        "Tune for the robot we actually had",
-        "Simulation assumed ideal detectors and constant drive speeds. On the field, detector delay and motor reversal meant right turns after left turns fell short of 90 degrees. Lengthening those turns by 25% gave consistent alignment. The gap between the model and the robot is why field testing stayed in the loop after thousands of successful simulated runs.",
-      ],
+      "Locates the opponent using a beacon detector circuit with a 2 kHz analog filter.",
+      "Uses four tape sensors to follow the perimeter line.",
+      "Detects the white banner below each tower’s scoring opening and shoots ping-pong balls at the marked targets.",
+      "Backs away from obstacles after bumper contact and returns to the perimeter line.",
+      "Runs a hierarchical state machine on the UNO32 to coordinate navigation, scoring and collision recovery.",
+      "Sluggy State Lab supports sensor layout editing, replay and batch testing in the browser.",
     ],
     results:
-      "We passed the minimum specification checkoff on December 7, 2026, meeting the two-of-three-runs criterion. In one 77-second run the robot hit the opponent twice in four shots, scored on both towers, bumped into the opponent on the way to the second tower, recovered, reacquired the perimeter and finished with 43 seconds to spare. Total spend was $83.25 of the $150 budget. Known weaknesses: sensitivity to side contact and inconsistent ball release, where flywheel vibration occasionally let extra balls past the solenoid gate.",
-    next: "I would split collision recovery into states that return control to the event service between movements, record repeated contacts to test whether a different escape path helps, and verify each component through the controller as soon as it arrives. The beacon detector's oscillation fault cost us about five days because it surfaced during integration instead of at receipt.",
+      "We passed the challenge by completing both objectives in two of three consecutive attempts. Our robot landed two hits on the opponent, recovered from a collision and scored on both towers in the recorded 77-second run. We spent $83.25 of our $150 parts budget.",
+    simulator: {
+      problem: "I decided to build a custom simulator so we could rapidly prototype changes to the state machine and try different sensor layouts while we assembled the robot. Every 1/240 of a simulated second, it updates the robot’s position, checks which sensors are over tape and runs the state machine to determine the next motor command.",
+      experiment: "Early versions of the controller sometimes followed the taped cross in the middle of the field. I placed the simulated robot at nine points around the cross and ran it facing 16 different directions at each point. A two-sensor prototype completed a lap without leaving the field in all 144 of those simulations and 1,006 additional seeded runs. After testing several configurations, we settled on the four floor tape sensors shown below.",
+    },
+    flow: ["Read sensors", "Queue events", "Update the active state", "Drive the motors"],
+    architecture:
+      "The UNO32 runs a hierarchical state machine in C. The navigation states handle steering and turns. A parent state handles collisions, so a bump can interrupt any maneuver without duplicating recovery code in every state.",
+    decisions: [
+      [
+        "Find towers by following the perimeter",
+        "Following the perimeter let us find the towers without tracking the robot’s coordinates. The front-left sensor tracked the tape and the rear sensors helped correct drift. When both front sensors saw tape at once, the controller started a corner turn.",
+      ],
+      [
+        "Keep all five sensor readings in one event",
+        "A rear sensor can slip off the tape while the front-left sensor stays on it. If the controller only sees the highest-priority reading, it misses that change. I packed all five readings into a bitmask so the controller could react whenever any sensor changed.",
+      ],
+      [
+        "Ignore stale timer events",
+        "A sensor reading can end a turn early, leaving its timeout in the event queue. If the next maneuver reuses that timer, the old event could cut it short. The firmware checks both the timer ID and how much time has elapsed since the current maneuver began.",
+      ],
+    ],
   },
   audition: {
     problem:
@@ -231,9 +231,17 @@ function renderRankingEvidence() {
   return '<figure class="engineering-evidence"><a href="/assets/The Audition/Hendrix-Rankings.png" target="_blank" rel="noopener" aria-label="Open the full ranking dashboard in a new tab"><img loading="lazy" src="/assets/The Audition/Hendrix-Rankings.png" alt="Hendrix Comparison dashboard showing 100 solo sequences, 768 comparisons, and an Elo-ranked sequence table"></a><figcaption><strong>The voting dashboard.</strong> We used it to track each solo’s Elo rating, wins, losses and number of comparisons.</figcaption></figure>';
 }
 
-export function renderEngineeringStudy(key) {
+export function renderEngineeringStudy(key, { simulatorFigure = "", layoutFigure = "" } = {}) {
   const study = engineeringStudies[key];
   const results = `<section class="case-chapter split"><h2>Results</h2><p>${study.results}</p></section>`;
+  const simulator = study.simulator ? `
+    <section class="case-chapter split"><h2>Sluggy State Lab</h2><div>
+      <p>${study.simulator.problem}</p>
+      ${simulatorFigure}
+      <h3>Testing the center cross</h3>
+      <p>${study.simulator.experiment}</p>
+      ${layoutFigure}
+    </div></section>` : "";
   const architecture = `<section class="case-chapter split"><h2>${key === "audition" ? "Hendrix Engine" : "Architecture"}</h2><div>
       <ol class="system-flow" aria-label="Workflow">${study.flow.map(step => `<li>${step}</li>`).join("")}</ol>
       <p>${study.architecture}</p>
@@ -246,7 +254,7 @@ export function renderEngineeringStudy(key) {
       <p>${study.problem}</p><h3>My role</h3><p>${study.scope}</p>
     </div></section>
     ${study.features ? `<section class="case-chapter split"><h2>Features</h2><ul class="features">${study.features.map(item => `<li>${item}</li>`).join("")}</ul></section>` : ""}
-    ${key === "audition" ? architecture + results : results + architecture}
+    ${key === "audition" ? architecture + results : results + simulator + architecture}
     <section class="case-chapter split"><h2>Notable Technical Decisions</h2><div>
       ${decisions}${key === "audition" ? renderRankingEvidence() : ""}
     </div></section>

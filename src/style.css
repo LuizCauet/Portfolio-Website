@@ -956,6 +956,9 @@ header.study-title {
   border-radius: 12px;
   border: 1px solid var(--line);
 }
+.study figure img[src$="/sensor-layout.jpg"] {
+  max-width: 308px;
+}
 .study figcaption {
   font-size: 14px;
   color: var(--muted);
@@ -1002,7 +1005,7 @@ header.study-title {
   margin-bottom: 8px;
   line-height: 1.25;
 }
-.split p + h3, .engineering-evidence {
+.split p + h3, .split figure + h3, .split p + figure, .engineering-evidence {
   margin-top: 26px;
 }
 .system-flow {

@@ -7,7 +7,7 @@ import { projects } from "./projects.js";
 const $ = (s) => document.querySelector(s);
 const extra = {
   sluggy: [
-    ["Watch the 77-second checkoff run", "https://www.youtube.com/shorts/vq9xmga-Kcc"],
+    ["Watch the 77-second run", "https://www.youtube.com/shorts/vq9xmga-Kcc"],
     ["Open Sluggy State Lab", "https://sluggy-state-lab.vercel.app/"],
   ],
   audition: [["Watch Hendrix Engine demo", "https://youtu.be/Rl3XyJPOzEw"]],
@@ -222,11 +222,14 @@ function route() {
       )
       .join("") +
     `</div></div>${figure(lead, true)}</header>` +
-    renderEngineeringStudy(id) +
+    renderEngineeringStudy(id, {
+      simulatorFigure: p.simulatorImage && figure(p.simulatorImage),
+      layoutFigure: p.layoutImage && figure(p.layoutImage),
+    }) +
     '<section class="case-chapter"><h2>' +
     (id === "expression"
       ? "Experiment evidence"
-      : "Interface and implementation") +
+      : id === "sluggy" ? "Robot and sensor layout" : "Interface and implementation") +
     "</h2>" +
     (id === "resonance"
       ? '<p class="related">Curious about synthesis? <a class="inline" href="#project/wavetable">See how the homepage wavetable makes sound</a></p>'
