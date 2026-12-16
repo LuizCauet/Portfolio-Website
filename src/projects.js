@@ -73,7 +73,7 @@ export const projects = {
   expression: {
     title: "Facial Expression Game Controller",
     lead: "/assets/Facial Expression/context-layer-long-comparison.png",
-    summary: "A TensorFlow model reads facial expressions through a webcam to play tic-tac-toe. Architectural changes raised validation accuracy from 62.6% to 71.5%.",
+    summary: "A TensorFlow model reads facial expressions to play tic-tac-toe. I cut the original model’s parameter count by 97.4% to 142K and raised validation accuracy by 25.4 percentage points over my first compact prototype, reaching 71.5%.",
     tag: "Python • TensorFlow/Keras • OpenCV • 2026",
     url: "https://github.com/LuizCauet/P6-CMPM146",
     linkText: "View on GitHub",
