@@ -114,11 +114,11 @@ export const projects = {
       },
       {
         src: "/assets/Sluggy Potter/robot-side.jpg",
-        caption: "The side view shows the gravity-fed ball track and the sensor that detects tower banners.",
+        caption: "Robot side view featuring the gravity-fed ball track and the 2 kHz beacon detector’s analog signal processing circuit.",
       },
       {
         src: "/assets/Sluggy Potter/layout-editor.png",
-        caption: "The layout editor lets me move sensors relative to the drive axle and test how far they travel during a turn.",
+        caption: "Simulator’s Customizable Robot Layout",
       },
     ],
     extraImages: [],
