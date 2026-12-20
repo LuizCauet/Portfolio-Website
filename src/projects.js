@@ -129,36 +129,36 @@ export const projects = {
     summary: "I led a 13-person team building a psychological horror game and trained the neural network that scores guitar solos for its genetic algorithm.",
     subtitle: "In The Audition, you face a rival guitarist in a solo duel. Our Hendrix Engine uses a genetic algorithm and a neural network to write your opponent’s solos on the fly, chasing the fictional investors’ idea of a hit that will top the charts.",
     tag: "Godot • PyTorch • 2025–present",
-    url: "https://bhranthrok.itch.io/the-audition-v0",
-    linkText: "View on itch.io",
+    url: "https://theauditiongame.com/",
+    linkText: "Visit game website",
     images: [
       {
         src: "/assets/The Audition/spotlight.png",
-        caption: "The stage lights come up on the guitar duel.",
+        alt: "The stage lights come up on the guitar duel.",
       },
       {
         src: "/assets/The Audition/corridor.png",
-        caption: "A narrow hallway leads into the dark.",
+        alt: "A narrow hallway leads into the dark.",
       },
       {
         src: "/assets/The Audition/workstation.png",
-        caption: "A green light illuminates the workstation.",
+        alt: "A green light illuminates the workstation.",
       },
       {
         src: "/assets/The Audition/dialogue.png",
-        caption: "“Aren’t you excited?”",
+        alt: "“Aren’t you excited?”",
       },
       {
         src: "/assets/The Audition/sign-in.png",
-        caption: "The audition list has one blank name left to fill in.",
+        alt: "The audition list has one blank name left to fill in.",
       },
       {
         src: "/assets/The Audition/monitor.png",
-        caption: "A monitor shows a preview of the stage.",
+        alt: "A monitor shows a preview of the stage.",
       },
       {
         src: "/assets/The Audition/audience.png",
-        caption: "The view from the stage, with the crowd silhouetted in red.",
+        alt: "The view from the stage, with the crowd silhouetted in red.",
       },
     ],
     extraImages: [],

@@ -10,7 +10,7 @@ const extra = {
     ["Watch the 77-second run", "https://www.youtube.com/shorts/vq9xmga-Kcc"],
     ["Open Sluggy State Lab", "https://sluggy-state-lab.vercel.app/"],
   ],
-  audition: [["Watch Hendrix Engine demo", "https://youtu.be/Rl3XyJPOzEw"]],
+  audition: [["View on GitHub", "https://github.com/LuizCauet/the-audition"], ["Watch Hendrix Engine demo", "https://youtu.be/Rl3XyJPOzEw"]],
   slugcollective: [["Open club beta (sign-in required)", "https://beta.slugcollective.workers.dev/"]],
   resonance: [["Watch demo", "https://youtu.be/h_kILWrje5k"]],
   speko: [
@@ -247,9 +247,9 @@ function route() {
   $("#study h1").focus({ preventScroll: true });
 }
 function figure(image, eager = false) {
-  return `<figure><a href="${image.src}" target="_blank" rel="noopener" aria-label="Open full image in a new tab. ${image.caption}">
+  return `<figure><a href="${image.src}" target="_blank" rel="noopener" aria-label="Open full image in a new tab. ${image.alt ?? image.caption}">
     <img loading="${eager ? "eager" : "lazy"}" src="${image.src}" alt=""></a>
-    <figcaption>${image.caption}</figcaption></figure>`;
+    ${image.caption ? `<figcaption>${image.caption}</figcaption>` : ""}</figure>`;
 }
 
 function openDetail() {
