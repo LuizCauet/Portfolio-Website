@@ -349,23 +349,6 @@ h2 {
   bottom: -15%;
   z-index: -1;
 }
-.audition {
-  background:
-    linear-gradient(#16030437, #16030488),
-    url("/assets/The Audition/lab.png") center/cover;
-  color: #fff4db;
-}
-.audition strong {
-  font:
-    15cqw/1 "Times New Roman",
-    serif;
-  text-transform: uppercase;
-  letter-spacing: -0.045em;
-  transform: scaleX(0.64);
-  white-space: nowrap;
-  position: absolute;
-  text-shadow: 0 2px 12px #000;
-}
 .expression img {
   object-fit: contain;
   background: white;

@@ -15,7 +15,7 @@ const covers = {
   slugcollective:
     '<img class="slug" src="/assets/Experience Logos/The Slug Collective Logo.png" alt="">',
   resonance: "<strong>Resonance</strong>",
-  audition: "<strong>The Audition</strong>",
+  audition: '<img src="/assets/The Audition/cover.png" alt="">',
   smartqueue: '<img src="/assets/SmartQueue/c o s m o s.png" alt="">',
 };
 export function card(id, staticLink = false) {

@@ -125,7 +125,7 @@ export const projects = {
   },
   audition: {
     title: "The Audition",
-    lead: "/assets/The Audition/Stage.png",
+    lead: "/assets/The Audition/spotlight.png",
     summary: "I led a 13-person team building a psychological horror game and trained the neural network that scores guitar solos for its genetic algorithm.",
     subtitle: "In The Audition, you face a rival guitarist in a solo duel. Our Hendrix Engine uses a genetic algorithm and a neural network to write your opponent’s solos on the fly, chasing the fictional investors’ idea of a hit that will top the charts.",
     tag: "Godot • PyTorch • 2025–present",
@@ -133,20 +133,32 @@ export const projects = {
     linkText: "View on itch.io",
     images: [
       {
-        src: "/assets/The Audition/Main Screen.png",
-        caption: "The Audition / title screen",
+        src: "/assets/The Audition/spotlight.png",
+        caption: "The stage lights come up on the guitar duel.",
       },
       {
-        src: "/assets/The Audition/Hallway.png",
-        caption: "The Audition / hallway environment",
+        src: "/assets/The Audition/corridor.png",
+        caption: "A narrow hallway leads into the dark.",
       },
       {
-        src: "/assets/The Audition/lab.png",
-        caption: "The Audition / laboratory environment",
+        src: "/assets/The Audition/workstation.png",
+        caption: "A green light illuminates the workstation.",
       },
       {
-        src: "/assets/The Audition/Stage.png",
-        caption: "The performance stage in our Windows demo.",
+        src: "/assets/The Audition/dialogue.png",
+        caption: "“Aren’t you excited?”",
+      },
+      {
+        src: "/assets/The Audition/sign-in.png",
+        caption: "The audition list has one blank name left to fill in.",
+      },
+      {
+        src: "/assets/The Audition/monitor.png",
+        caption: "A monitor shows a preview of the stage.",
+      },
+      {
+        src: "/assets/The Audition/audience.png",
+        caption: "The view from the stage, with the crowd silhouetted in red.",
       },
     ],
     extraImages: [],

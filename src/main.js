@@ -227,7 +227,7 @@ function route() {
       layoutFigure: p.layoutImage && figure(p.layoutImage),
     }) +
     '<section class="case-chapter"><h2>' +
-    (id === "expression"
+    (id === "audition" ? "Game screenshots" : id === "expression"
       ? "Experiment evidence"
       : id === "sluggy" ? "Robot and sensor layout" : "Interface and implementation") +
     "</h2>" +
