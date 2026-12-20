@@ -125,13 +125,17 @@ export const projects = {
   },
   audition: {
     title: "The Audition",
-    lead: "/assets/The Audition/spotlight.png",
+    lead: "/assets/The Audition/Header.png",
     summary: "I led a 13-person team building a psychological horror game and trained the neural network that scores guitar solos for its genetic algorithm.",
     subtitle: "In The Audition, you face a rival guitarist in a solo duel. Our Hendrix Engine uses a genetic algorithm and a neural network to write your opponent’s solos on the fly, chasing the fictional investors’ idea of a hit that will top the charts.",
     tag: "Godot • PyTorch • 2025–present",
     url: "https://theauditiongame.com/",
     linkText: "Visit game website",
     images: [
+      {
+        src: "/assets/The Audition/Header.png",
+        alt: "The Audition title beside a red creature reaching toward the viewer.",
+      },
       {
         src: "/assets/The Audition/spotlight.png",
         alt: "The stage lights come up on the guitar duel.",
