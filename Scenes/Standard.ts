@@ -170,8 +170,8 @@ export default class Standard extends Phaser.Scene {
       {
         title: "Music Production",
         blurb: "Composing and producing original soundtracks for interactive media.",
-        description: "As a music producer and composer, I founded The Slug Collective, a thriving music community at UCSC with over 100 members. I successfully secured $1,500 in funding and directed the production of a 12-track collaborative album featuring 15 talented contributors. My work extends to game audio, where I composed and integrated the original soundtrack for The Audition, creating an immersive sonic atmosphere that enhances the psychological horror experience. My expertise spans composition, production, audio engineering, and the technical integration of music into interactive media, demonstrating a unique intersection of creative and technical skills.",
-        bullets: ["The Slug Collective - Founded 100+ member music collective at UCSC", "Secured $1,500 in funding, directed 12-track album with 15 contributors", "The Audition soundtrack - Original composition and game audio integration"],
+        description: "As a music producer and composer, I founded The Slug Collective, a thriving music community at UCSC with 200+ members. I successfully secured $1,500 in funding and directed the production of a 12-track collaborative album featuring 15 talented contributors. My work extends to game audio, where I composed and integrated the original soundtrack for The Audition, creating an immersive sonic atmosphere that enhances the psychological horror experience. My expertise spans composition, production, audio engineering, and the technical integration of music into interactive media, demonstrating a unique intersection of creative and technical skills.",
+        bullets: ["The Slug Collective - Founded 200+ member music collective at UCSC", "Secured $1,500 in funding, directed 12-track album with 15 contributors", "The Audition soundtrack - Original composition and game audio integration"],
         images: [],
         bgImage: 'portrait'
       },
